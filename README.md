@@ -4,6 +4,8 @@
 
 Tohid Atashbar ([ORCID 0009-0006-9570-9427](https://orcid.org/0009-0006-9570-9427)). Version 1, 28 November 2026.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24634628 (version 1.0; all versions: https://doi.org/10.5281/zenodo.24634627).
+
 Paper: [`paper/second_moment_stable_matchings.pdf`](paper/second_moment_stable_matchings.pdf)
 (LaTeX source in the same folder).
 
