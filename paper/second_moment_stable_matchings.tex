@@ -1,9 +1,11 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Tohid Atashbar},pdftitle={Pittel's second-moment conjecture for nearly balanced stable matching markets is false, and with one extra worker the true order is (log n)^2},pdfsubject={},pdfkeywords={},pdfcreator={LaTeX},pdfproducer={pdfTeX}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -21,16 +23,9 @@
 \newcommand{\supp}{\mathrm{supp}}
 \newcommand{\sstar}{s_*}
 
-% VERSION 2 (28 November 2026), assembled by v2_parts/assemble.py from sm2_note.tex and v2_parts/*.tex.
-% References checked on 28 Nov 2026: [MW70], [GS85], [AKL17] against Crossref by the second reader; [LP09], [Pit89] against
-% Crossref by the author session (titles, volumes, pages as printed here); [Pit17]: Crossref gives the DOI and the online date
-% but no volume or pages, which come from a RePEc listing (v. 44, 2019, issue 1, pp. 122-146). [GI89] not checked.
-% Not checked by anyone: that [MW70] and [GS85] state the 'same unmatched agents' theorem in the form used.
-% The site label quoted in the section on the formal statement was read from the problem page on 28 Nov 2026, about 17:50 UTC.
-% [Pit17]: the journal data (Math. Oper. Res. 44(1), 2019, 122-146) come from publisher and RePEc listings found by a web search; confirm before circulating.
 
-\title{The second moment of the number of stable matchings\\ in unbalanced random markets:
-a conjecture of Pittel is false,\\ and with one extra worker the true order is $(\log n)^2$}
+\title{Pittel's second-moment conjecture for nearly balanced\\ stable matching markets is false,\\
+and with one extra worker the true order is $(\log n)^2$}
 \author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
 those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
 IMF management.}}
@@ -55,10 +50,29 @@ stable matchings that differ from it on many more than $\sqrt n$ firms, up to ab
 provided almost all of these firms prefer the same one of the two. A heuristic computation suggests that the
 same mechanism accounts for the term $\frac12e^{-3}(n\log n)^2$ in the theorem of Lennon and Pittel.
 A large second moment does not by itself say that a typical market has many stable matchings; that question
-is left open. Status: the bare refutation for one extra worker is machine-checked in Lean and public; the two-sided bound is a paper proof, checked step by step by independent AI-assisted readings and confirmed by exact computation for $n\le5$; it has not yet been peer reviewed.
+is left open. Status: the bare refutation for one extra worker is machine-checked in Lean~4 and merged in a
+public repository; the two-sided bound for one extra worker and the refutation for general $d$ are paper
+proofs, checked step by step by independent AI-assisted readings, and the exact formula on which they rest is
+confirmed by exact computation for $n=2$ to $5$; these results have not yet been peer reviewed.
 \end{abstract}
 
 \section{Introduction}
+
+\paragraph{Which statement is which.} Pittel's conjecture concerns \emph{nearly balanced} markets: $n$ agents on
+the short side and $n+d_n$ on the long side with $d_n\ge1$ and $d_n/n\to0$. This paper contains results of two
+kinds, with different status, and they should not be confused.
+\begin{itemize}
+\item[(i)] \emph{One extra worker} ($d_n=1$). The conjecture fails: this is machine-checked in Lean and merged
+in a public repository (Section~\ref{sec:lean}). The true order, $\E[S^2]/\E[S]^2\asymp(\log n)^2$
+(Theorem~\ref{thm:order}), is proved on paper only; the proof was checked step by step by an independent
+AI-assisted reading (Section~\ref{sec:num}); it is not formalised and not yet peer reviewed.
+\item[(ii)] \emph{Nearly balanced markets in general} ($d_n\ge1$, $d_n/n\to0$). The conjecture fails for
+\emph{every} such sequence (Theorem~\ref{thm:all} and Corollary~\ref{cor:all}): paper proofs, checked by two
+independent AI-assisted readings on 27 November 2026; not formalised and not yet peer reviewed; the order of
+the ratio is not determined for $d\ge2$. The \emph{formal} general statement quantifies over all sequences, so it is already refuted by the
+single sequence $d_n=1$ of (i); the Lean file submitted against that statement had not been merged on
+28 November 2026 (Section~\ref{sec:lean}).
+\end{itemize}
 
 \subsection{The model, the random variable, and Pittel's conjecture}
 
@@ -183,7 +197,9 @@ conjecture is stated only for $n_2/n_1\to1$.
 
 \subsection{Status of each result}\label{sec:status}
 
-We use four labels, and keep them apart throughout.
+We use four labels, and keep them apart throughout: machine-checked; paper proof checked by independent
+AI-assisted readings (the term is defined in Section~\ref{sec:num}, with what each reading covered and did
+not cover); computation; conjecture or open question. None of the paper proofs has yet been peer reviewed.
 
 \begin{center}
 \small
@@ -191,16 +207,26 @@ We use four labels, and keep them apart throughout.
 \toprule
 Result & Status\\
 \midrule
-No constant $C$ has $\E[S_n^2]\le C\,\E[S_n]^2$ for all large $n$ (the conjecture fails for one extra worker)
+(i) One extra worker: no constant $C$ has $\E[S_n^2]\le C\,\E[S_n]^2$ for all large $n$ (the conjecture fails)
 & \textbf{Merged, machine-checked.} Lean~4 proof accepted by the Lean kernel and merged in a public repository
-on 28 November 2026 (Section~\ref{sec:lean}). It proves $\E[S_n^2]\ge e^{-75}n^2/(115200\log n)$ for
-$n=16P^4$, $P\ge200$, and $\E[S_n]\le10n/\log n$ for $n\ge2\cdot10^5$; nothing more.\\[2pt]
-Theorems~\ref{thm:one}, \ref{thm:const}, \ref{thm:all}, Corollary~\ref{cor:all} (lower bounds of order
-$\log n$; all $d$) & \textbf{Second-read.} Paper proofs, checked step by step in two independent AI-assisted readings on 27 November 2026; not yet peer reviewed; not formalised.\\[2pt]
-Theorem~\ref{thm:order} (order $n^2$; constant $1/(2e^3)$), Proposition~\ref{prop:exact} & \textbf{Second-read.}
-Paper proofs (28 November 2026), checked step by step in an independent AI-assisted reading the same day; not yet peer reviewed; not formalised.\\[2pt]
-Exact values for $n\le5$; tables & \textbf{Computation.} Exact rational arithmetic where stated; otherwise
-simulation or floating point. Not used in any proof.\\[2pt]
+on 28 November 2026 (pull request 14797; Section~\ref{sec:lean}). It proves
+$\E[S_n^2]\ge e^{-75}n^2/(115200\log n)$ for $n=16P^4$, $P\ge200$, and $\E[S_n]\le10n/\log n$ for
+$n\ge2\cdot10^5$; nothing more.\\[2pt]
+(i) One extra worker: Theorem~\ref{thm:order} (order $n^2$, ratio of order $(\log n)^2$; constant
+$1/(2e^3)$), Proposition~\ref{prop:exact} & \textbf{Paper proof; independently checked.} Checked step by step
+by an independent AI-assisted reading (28 November 2026); the exact pair formula confirmed by exact computation
+for $n=2$ to $5$ with two independently written programs. Not formalised. Not yet peer reviewed.\\[2pt]
+(ii) Nearly balanced markets, $d_n\ge1$, $d_n/n\to0$: the conjecture fails for every such sequence
+(Theorem~\ref{thm:all}, Corollary~\ref{cor:all}); explicit and fixed-$d$ lower bounds
+(Theorems~\ref{thm:one}, \ref{thm:const}) & \textbf{Paper proof; independently checked.} Checked step by step
+by two independent AI-assisted readings (27 November 2026). Not formalised. Not yet peer reviewed.\\[2pt]
+(ii) The formal general statement (all sequences with $d_n\ge1$, $d_n/n\to0$) is false, through $d_n=1$
+& \textbf{Machine-checked; submission not merged.} Its negation is a theorem of the merged file of (i). The
+file submitted against the general statement itself (pull request 15561, opened 28 November 2026) had not
+been merged on 28 November 2026.\\[2pt]
+Exact values for $n\le5$; tables & \textbf{Computation.} Exact values: certified by exact rational arithmetic
+and re-verified by an independently written program. Tables: simulation or floating point. Not used in any
+proof.\\[2pt]
 $\E[S_n^2]\sim n^2/(2e^3)$; $\mathrm{Var}(\log S_n)\to\infty$ & \textbf{Conjecture.}\\[2pt]
 Typical size of $S_n$ (does $S_n/\E[S_n]\to0$ in probability?); order of $\E[S^2]$ for $d\ge2$ & \textbf{Open question.}\\
 \bottomrule
@@ -1034,7 +1060,7 @@ markets with many stable matchings): the heuristic value of the expected number 
 comparable to $M$ and differing from it on exactly $a$ firms is about $2e^{-1}=0.74$ for every $a$ up to about
 $n/\log n$, and each of them comes with a number of order $n/a$ of further matchings obtained by also moving a
 few firms the other way. These are ratios of expectations, $(T(a,0)+T(0,a))/\E[S_n]$ (both directions counted), not statements
-about a typical market, and the limit is approached slowly: in the second reader's simulation at $n=200$ the number is $0.63$ at
+about a typical market, and the limit is approached slowly: in the independent simulation of Table~\ref{tab:shares} at $n=200$ the number is $0.63$ at
 $a=6$, $0.41$ at $a\approx21$ and $0.20$ at $a\approx42$.
 
 \subsection{Why the first approximation missed it}
@@ -1078,7 +1104,8 @@ column: $0.13$, $0.42$, $1.7$, $3.4$, $19$. (Status: computation; simulation and
 The simulation follows $\mathcal F$ and not $\mathcal O$: at $n=400$ about two fifths of the stable matchings
 $M'$ differ from $M_0$ on more than $2\sqrt n=40$ firms, where $\mathcal O$ puts less than one fiftieth.
 
-An independent simulation by the reader of Section~\ref{sec:order} (called the second reader below; plain random markets, all stable matchings enumerated by
+An independent simulation, made with an independently written program during the third reading described in
+Section~\ref{sec:num} (plain random markets, all stable matchings enumerated by
 rotations, its own code) gives the shares of $\E[S_n^2]-\E[S_n]$ in Table~\ref{tab:shares}.
 
 \begin{table}[ht]
@@ -1093,7 +1120,7 @@ $n$ & markets & $\E[S_n]$ & $\E[S_n^2]$ & comparable pairs & $ab\le n$ & $a+b\le
 200 & 40000 & 13.155 & 533.9 & 0.546 & 0.975 & 0.343 & 0.184\\
 \bottomrule
 \end{tabular}
-\caption{Plain simulation (second reader). The last four columns are shares of $\E[S_n^2]-\E[S_n]$. Standard
+\caption{Plain simulation (independently written program). The last four columns are shares of $\E[S_n^2]-\E[S_n]$. Standard
 errors of $\E[S_n^2]$: $0.44$, $3.1$, $16.4$. (Status: computation; simulation.)}\label{tab:shares}
 \end{table}
 
@@ -1138,7 +1165,9 @@ there as written, because without the factor $e^{-s}$ the integral $I_0$ diverge
 
 \section{What is machine-checked and public, and what the formal statement says}\label{sec:lean}
 
-This section separates the public, machine-checked refutation from the stronger results of
+On the site where the refutation was submitted the two problems are called ``Pittel's second-moment conjecture
+for nearly balanced markets'' (the general statement, identifier \texttt{Arxiv.1701.08900.second\_moment}) and
+its one-extra-worker case (\texttt{Arxiv.1701.08900.second\_moment\_one\_extra\_worker}). This section separates the public, machine-checked refutation from the stronger results of
 Section~\ref{sec:order}, which exist on paper only.
 
 \subsection{The formal statement}
@@ -1182,8 +1211,8 @@ against \texttt{uniformProfile}. With $m=n+1$ they are $\E[S_n]$ and $\E[S_n^2]$
 \item \emph{The asymptotic relation.} ``$\E[S^2]=O(\E^2[S])$'' is rendered as: there is $C>0$ such that the
 inequality holds for all sufficiently large $n$.
 \end{itemize}
-A numerical confirmation, in two independent passes with separate code, that the rank model of the formal definitions,
-as re-implemented by them from the definitions (the enumeration was not run on the Lean code itself), is the
+A numerical confirmation, by two independently written programs, that the rank model of the formal definitions,
+as re-implemented from the definitions (the enumeration was not run on the Lean code itself), is the
 model of this paper: exhaustive enumeration of all profiles gives $\E[S_2]=\frac{25}{24}$, $\E[S_2^2]=\frac98$ ($288$
 profiles) and $\E[S_3]=\frac{4277}{3888}$, $\E[S_3^2]=\frac{40657}{31104}$ ($17{,}915{,}904$ profiles), the
 values given by the integral formulas of Sections~\ref{sec:one} and~\ref{sec:pairs}.
@@ -1221,9 +1250,11 @@ theorem OMA.disproof :
 In words: $\E[S_n]\le10n/\log n$ for $n\ge2\cdot10^5$; $\E[S_n^2]\ge e^{-75}n^2/(115200\log n)$ along the
 sequence $n=16P^4$, $P\ge200$; hence, for every $C$, the inequality $\E[S_n^2]\le C\,\E[S_n]^2$ fails for
 some arbitrarily large $n$ of this form, which contradicts ``for all sufficiently large $n$''. The upper
-bound on the mean is proved inside the file; it does not rely on~\cite{Pit17}. The general statement is refuted, through the sequence $d_n=1$, by a companion file with the same proof
-(\texttt{proofs/Arxiv.1701.08900.second\_moment.lean}, pull request 15561), which was still open, and so not
-merged, when this was written.
+bound on the mean is proved inside the file; it does not rely on~\cite{Pit17}. The merged file also contains the negation of the general formal statement, as the theorem
+\texttt{OMA.not\_second\_moment\_general}, obtained from the sequence $d_n=1$. The submission against the
+general statement itself is a companion file with the same proof, ending in the corresponding
+\texttt{OMA.disproof} (\texttt{proofs/Arxiv.1701.08900.second\_moment.lean}, pull request 15561, opened
+28 November 2026); it had not been merged on 28 November 2026.
 
 The formal proof follows the first approximation of Section~1.4, by a route adapted to the proof assistant:
 no continuous scores (a counting lemma for rankings gives the cube integrals directly), a sufficient event
@@ -1289,7 +1320,8 @@ $\E[S\mid M_0\text{ stable}]$ is two to four times larger than column~3 divided 
 factor grows with $n$: this is the loss in Lemma~\ref{lem:lower}, which comes from pairs of moved firms of
 the same type (Proposition~\ref{prop:exact}); see Section~\ref{sec:config}.
 
-\paragraph{Exact values by class (status: computation, exact rational arithmetic).} With $g_{ij}$ written as
+\paragraph{Exact values by class (status: certified by exact rational arithmetic and re-verified by an
+independently written program).} With $g_{ij}$ written as
 in Proposition~\ref{prop:exact}, we computed $T(a,b)$ exactly for $d=1$ and $n\le5$. The sum over the classes
 equals $\frac98$, $\frac{40657}{31104}$ and $\frac{3652990993}{2388787200}$ for $n=2,3,4$, the values of
 $\E[S^2]$ obtained by enumeration of preference profiles. For $n=5$ it gives
@@ -1298,9 +1330,9 @@ $\E[S^2]$ obtained by enumeration of preference profiles. For $n=5$ it gives
 \E[S_5^2]=\frac{242866775489460553}{136048896000000000}=1.785143 .
 \]
 Enumeration of the profiles is out of reach at $n=5$ (there are about $5.8\cdot10^{26}$), and so is the exact
-formula at $n=6$. The second reader computed the two values at $n=5$ independently, with its own code and
-with $g_{ij}$ coded from Lemma~\ref{lem:pair} rather than from Proposition~\ref{prop:exact}: the fractions
-agree to the last digit, and its plain Monte Carlo over $3{,}000{,}000$ markets gives $1.23799$ (standard
+formula at $n=6$. An independently written program, with $g_{ij}$ coded from Lemma~\ref{lem:pair} rather than from
+Proposition~\ref{prop:exact}, gives the same two values at $n=5$: the fractions agree to the last digit, and
+its plain Monte Carlo over $3{,}000{,}000$ markets gives $1.23799$ (standard
 error $0.00029$) and $1.78598$ ($0.00110$). In all cases $T(a,b)=T(b,a)$. For $n=4$ and $\sigma=(12)(34)$ the
 two patterns with equal types have probability $\frac{98267569}{17199267840000}$ each and the two mixed
 patterns $\frac{674041}{268738560000}$ each: equal types are $2.28$ times more likely, which is the term
@@ -1309,87 +1341,94 @@ $p_iq_j$ of Proposition~\ref{prop:exact}.
 \paragraph{The classes, and the bound of Theorem~\ref{thm:upper2}.} The simulations of the classes are in
 Section~\ref{sec:config} (Tables~\ref{tab:classes} and~\ref{tab:shares}). In them, the ratio of $T(a,b)$ to
 the expression $(n+1)n\,I_0\,\eta_a\eta_b\,c(a,b)$ of the proof of Theorem~\ref{thm:upper2} is at most
-$0.35$ on every class with enough observations ($n=50,100,200$, second reader) and at most $0.33$ on every
+$0.35$ on every class with enough observations ($n=50,100,200$, independent program) and at most $0.33$ on every
 block of classes ($n=100,200,400$, ours); the theorem allows $e^{21}$. At $n=5$ the exact ratios are between
 $0.002$ and $0.09$. All identities and elementary inequalities used in Section~\ref{sec:order} were also
-tested on random values in both passes.
+tested on random values by two independently written programs.
 
 \paragraph{General $d$.} For $n\in\{10^4,10^5,10^6\}$ and $d$ between $1$ and $n/10$, the numerical
 value of the bound of Proposition~\ref{prop:window} for $\E[S^2]$, divided by the same bound for
 $\E[S]$ (the term $m=0$) and by $\min(n,N^2)$, stays between $0.04$ and $0.22$ while $\min(n,N^2)$
 varies over three orders of magnitude, in agreement with the form of Theorem~\ref{thm:all}(a).
 
-\paragraph{Independent verification, and its limits.} An earlier version of the argument, for one
-extra worker and with a cruder form of Proposition~\ref{prop:window} (constants $e^{-20}/1440$ and
-$25$, threshold $n\ge10^4$), was re-derived line by line in a second, independent AI-assisted pass, with its own code written without access to ours. That pass
+\paragraph{Independent verification, and its limits.} The arguments of this paper were checked, at the author's
+direction, by \emph{independent AI-assisted readings}. By this we mean a separate run of the AI system named in
+the statement at the end of the paper, set up to re-derive the argument line by line and to write its own
+programs, without access to the programs of the first derivation. There were three such readings.
+
+\emph{First reading (27 November 2026).} An earlier version of the argument, for one extra worker and with a
+cruder form of Proposition~\ref{prop:window} (constants $e^{-20}/1440$ and $25$, threshold $n\ge10^4$), was
+re-derived line by line. With an independently written program this reading
 \begin{itemize}
 \item enumerated all $288$ preference profiles for $n=2$ and all $17{,}915{,}904$ profiles for
 $n=3$ (with $d=1$), directly in the rank model, and obtained $\E[S]=\frac{25}{24}$,
 $\frac{4277}{3888}$ and $\E[S^2]=\frac98$, $\frac{40657}{31104}$, as well as the probability that
 $M_0$ and $M_0\sigma$ are both stable for each $\sigma$: $\frac1{72}$ for the transposition
 ($n=2$), $\frac{119}{46656}$ for each transposition and $\frac1{2048}$ for each $3$-cycle ($n=3$);
-\item evaluated the pair formula of Lemma~\ref{lem:pair} exactly with its own code and obtained the
-same numbers, each of the two types contributing exactly one half;
+\item evaluated the pair formula of Lemma~\ref{lem:pair} exactly and obtained the same numbers, each of the
+two types contributing exactly one half;
 \item for $n=4$ and $\sigma=(12)(34)$ obtained $\frac{98267569}{17199267840000}$ for each pattern
 with equal types and $\frac{674041}{268738560000}$ for each mixed pattern, identical to our
 values, and confirmed them by a direct Monte Carlo experiment in the score model;
-\item checked the statements quoted from~\cite{Pit17} against the text of the paper.
+\item checked the statements quoted from~\cite{Pit17} against the text of that paper.
 \end{itemize}
-It found no gap. A third independent pass, again with its own code, then read the present note: the case
-of $d$ extra workers in Lemmas~\ref{lem:one}--\ref{lem:d2}, Proposition~\ref{prop:window},
-Lemma~\ref{lem:upper} and the proofs of Theorems~\ref{thm:one}--\ref{thm:all}. It enumerated all
-profiles for $(n,d)=(2,2)$ and $(2,3)$ ($9{,}216$ and $460{,}800$ profiles) and, for $(3,2)$, all
-profiles up to relabelling of the workers ($111{,}974{,}400$ profiles with the first firm's list
-fixed, out of $13{,}436{,}928{,}000$), and found $(\E[S],\E[S^2])=(\frac{49}{48},\frac{17}{16})$,
-$(\frac{81}{80},\frac{83}{80})$ and $(\frac{408947}{388800},\frac{90007}{77760})$, the values
-given by Lemma~\ref{lem:one} and by the pair formula, and no pair of stable matchings with
-different sets of unmatched workers; it reproduced
-column~2 of Table~\ref{tab:sim} with its own quadrature (its values are higher by a factor of at most $1.015$); it
-compared the bound of Proposition~\ref{prop:window} with a Monte Carlo evaluation of $J_m$ itself
-for $(n,d)=(100,1)$ and $(200,5)$ (the bound was below in every case); and it recomputed all
-constants. It found no gap either; its corrections (a missing hypothesis $z<1$ in
-Proposition~\ref{prop:window}, three rounded numbers in the proof of Theorem~\ref{thm:one}, and
-some wording) are incorporated here.
+It found no gap.
 
-Section~\ref{sec:order} was written later, on 28 November 2026. A fourth independent AI-assisted reading (called ``the second reader'' in Sections~\ref{sec:config} and~\ref{sec:num}), with its own code written without access to ours, covered Proposition~\ref{prop:exact} and the proofs of Theorems~\ref{thm:upper2},
+\emph{Second reading (27 November 2026).} It covered the case of $d$ extra workers in
+Lemmas~\ref{lem:one}--\ref{lem:d2}, Proposition~\ref{prop:window}, Lemma~\ref{lem:upper} and the proofs of
+Theorems~\ref{thm:one}--\ref{thm:all}. With its own program it enumerated all profiles for $(n,d)=(2,2)$ and
+$(2,3)$ ($9{,}216$ and $460{,}800$ profiles) and, for $(3,2)$, all profiles up to relabelling of the workers
+($111{,}974{,}400$ profiles with the first firm's list fixed, out of $13{,}436{,}928{,}000$), and found
+$(\E[S],\E[S^2])=(\frac{49}{48},\frac{17}{16})$, $(\frac{81}{80},\frac{83}{80})$ and
+$(\frac{408947}{388800},\frac{90007}{77760})$, the values given by Lemma~\ref{lem:one} and by the pair formula,
+and no pair of stable matchings with different sets of unmatched workers; it reproduced column~2 of
+Table~\ref{tab:sim} with its own quadrature (its values are higher by a factor of at most $1.015$); it compared
+the bound of Proposition~\ref{prop:window} with a Monte Carlo evaluation of $J_m$ itself for $(n,d)=(100,1)$
+and $(200,5)$ (the bound was below in every case); and it recomputed all constants. It found no gap; its
+corrections (a missing hypothesis $z<1$ in Proposition~\ref{prop:window}, three rounded numbers in the proof of
+Theorem~\ref{thm:one}, and some wording) are incorporated.
+
+\emph{Third reading (28 November 2026).} Section~\ref{sec:order} was written on 28 November 2026. The third
+reading went through Proposition~\ref{prop:exact} and the proofs of Theorems~\ref{thm:upper2},
 \ref{thm:lower2} and~\ref{thm:const2} step by step and found no gap. It re-derived the ``only if'' half of
 Lemma~\ref{lem:pair}, which the upper bound needs; enumerated all profiles for $n=2,3$; computed $\E[S_n]$
-and $\E[S_n^2]$ exactly from the pair formula for $n\le5$ (identical fractions to ours); ran plain simulations
-for $n=50,100,200$ in which every ordered pair of stable matchings is classified (Table~\ref{tab:shares});
-and tested each identity and inequality of Section~\ref{sec:order} on random values. Its corrections are
-incorporated: the thresholds and constants of Theorem~\ref{thm:lower2} (the constant quoted for $n\ge10^7$
-is the one the proof gives there, and the larger constant is stated only as a limit inferior), the remark
-that the lower bound holds for all $n$ because $S_n\ge1$, the dependence of the ratio statement of
-Theorem~\ref{thm:const2} on the upper half of~\eqref{eq:pittel}, and the plain statement that simulations
-do not show the order $n^2$ (Section~\ref{sec:config}). The statement for $d$ extra workers in the last
-remark of Section~\ref{sec:order} was not read and is not claimed. The same reader then read the whole paper against its sources (the quotation from~\cite{Pit17}, the merged Lean file, the formal definitions)
-and its corrections of wording are incorporated.
+and $\E[S_n^2]$ exactly from the pair formula for $n\le5$ with an independently written program (identical
+fractions to ours); ran plain simulations for $n=50,100,200$ in which every ordered pair of stable matchings
+is classified (Table~\ref{tab:shares}); and tested each identity and inequality of Section~\ref{sec:order} on
+random values. Its corrections are incorporated: the thresholds and constants of Theorem~\ref{thm:lower2} (the
+constant quoted for $n\ge10^7$ is the one the proof gives there, and the larger constant is stated only as a
+limit inferior), the remark that the lower bound holds for all $n$ because $S_n\ge1$, the dependence of the
+ratio statement of Theorem~\ref{thm:const2} on the upper half of~\eqref{eq:pittel}, and the plain statement
+that simulations do not show the order $n^2$ (Section~\ref{sec:config}). The statement for $d$ extra workers
+in the last remark of Section~\ref{sec:order} was not checked and is not claimed. The third reading then went
+through the whole paper against its sources (the quotation from~\cite{Pit17}, the merged Lean file, the formal
+definitions), and its corrections of wording are incorporated.
 
-\emph{What this last reader did not verify, and what covers it.} Of Sections~\ref{sec:one}
-to~\ref{sec:proofs} it verified Lemma~\ref{lem:one} and Lemma~\ref{lem:pair} (both directions) and read
-Lemmas~\ref{lem:lower} and~\ref{lem:sum} closely. It did \emph{not} verify Lemma~\ref{lem:d2},
+\emph{What the third reading did not verify, and what covers it.} Of Sections~\ref{sec:one}
+to~\ref{sec:proofs} it verified Lemma~\ref{lem:one} and Lemma~\ref{lem:pair} (both directions) and went
+closely through Lemmas~\ref{lem:lower} and~\ref{lem:sum}. It did \emph{not} verify Lemma~\ref{lem:d2},
 Proposition~\ref{prop:window}, Lemma~\ref{lem:upper}, or the proofs of
 Theorems~\ref{thm:one}, \ref{thm:const} and~\ref{thm:all} in Section~\ref{sec:proofs}; for these the only
-readings are the two earlier ones described above. What is machine-checked is exactly the
-content of Section~\ref{sec:lean}: there is no $C$ with $\E[S_n^2]\le C\,\E[S_n]^2$ for all large $n$, together
-with the two bounds of the Lean file ($\E[S_n]\le10n/\log n$ for $n\ge2\cdot10^5$, and the lower bound for
-$\E[S_n^2]$ along $n=16P^4$). So the failure of the conjecture for one extra worker does not depend on any
-paper proof. Theorems~\ref{thm:one}, \ref{thm:const}, \ref{thm:all} and Corollary~\ref{cor:all} (explicit
-constants, fixed $d$, all $d$) are paper-only and covered by the two earlier readings; Theorem~\ref{thm:order}
-and Proposition~\ref{prop:exact} are paper-only and read by the last one. Section~\ref{sec:order} uses from the
-earlier sections only Lemma~\ref{lem:pair}, the inequality for $F$ from the proof of
-Lemma~\ref{lem:upper}, and, for the ratio, $\E[S_n]\asymp n/\log n$, which is also Pittel's
-theorem~\eqref{eq:pittel}.
+checks are the first two readings. What is machine-checked is exactly the content of Section~\ref{sec:lean}:
+there is no $C$ with $\E[S_n^2]\le C\,\E[S_n]^2$ for all large $n$, together with the two bounds of the Lean
+file ($\E[S_n]\le10n/\log n$ for $n\ge2\cdot10^5$, and the lower bound for $\E[S_n^2]$ along $n=16P^4$). So the
+failure of the conjecture for one extra worker does not depend on any paper proof.
+Theorems~\ref{thm:one}, \ref{thm:const}, \ref{thm:all} and Corollary~\ref{cor:all} (explicit constants,
+fixed $d$, all $d$) are paper proofs checked by the first two readings; Theorem~\ref{thm:order} and
+Proposition~\ref{prop:exact} are paper proofs checked by the third. Section~\ref{sec:order} uses from the
+earlier sections only Lemma~\ref{lem:pair}, the inequality for $F$ from the proof of Lemma~\ref{lem:upper},
+and, for the ratio, $\E[S_n]\asymp n/\log n$, which is also Pittel's theorem~\eqref{eq:pittel}.
 
-The limits of this verification are the following. The case $n=4$ was not enumerated over all
-profiles. The explicit theorems start at $n=100$, $n=10^4$ and $n=10^7$, beyond the range of the
-simulations, and rest on the proofs alone. The numerical evaluations use floating point, not
-interval arithmetic. The Gibbs-sampler simulations were not rerun by the readers. All the readings were carried out with the same AI model, so they may share blind spots. The proofs have not yet been read by an independent probabilist and have not been peer reviewed. Only the refutation described in Section~\ref{sec:lean} is formalised
-(by a different, cruder route); Theorem~\ref{thm:order} is not. Novelty was assessed by searches only
-(arXiv listings, papers citing~\cite{Pit17} as listed by one citation index, public code repositories, on
-28 November 2026): we found no earlier proof or refutation of the conjecture and no earlier bound on
-$\E[S^2]$ with unequal sides, but MathSciNet, zbMATH and Google Scholar were not searched, and a failed
-search does not establish novelty.
+\emph{Limits.} The case $n=4$ was not enumerated over all profiles. The explicit theorems start at $n=100$,
+$n=10^4$ and $n=10^7$, beyond the range of the simulations, and rest on the proofs alone. The numerical
+evaluations use floating point, not interval arithmetic. The simulations of the market conditioned on $M_0$
+being stable were not rerun by the readings. All three readings were carried out with the same AI system as
+the first derivation, so they may share blind spots. The results have not yet been peer reviewed, and no
+specialist in random matching has checked the proofs. Only the refutation described in Section~\ref{sec:lean}
+is formalised (by a different, cruder route); Theorem~\ref{thm:order} is not. Novelty: the results were not
+found in a bounded literature search (arXiv listings, the papers citing~\cite{Pit17} as listed by one citation
+index, public code repositories, on 28 November 2026); MathSciNet, zbMATH and Google Scholar were not searched,
+and a failed search does not establish novelty.
 
 \section{What replaces the conjecture, and what is not known}\label{sec:remains}
 
@@ -1421,7 +1460,7 @@ when $d/n$ is bounded away from $0$, where $\E[S]$ is bounded by~\eqref{eq:pitte
 of the order of $\E[S]$ with probability bounded away from $0$. The growth of $\E[S^2]/\E[S]^2$ does not
 decide this, in either direction. A large second moment does not show that a typical market has a widely
 variable number of stable matchings: $\E[S_n^2]$ can be carried by rare markets with very many stable matchings.
-Nothing is proved about this. In simulations (status: simulation, second reader; $n=50,100,200$) the hundredth
+Nothing is proved about this. In simulations (status: simulation, independently written program; $n=50,100,200$) the hundredth
 of the markets with the most stable matchings carries $0.28$, $0.35$, $0.40$ of the sum of $S^2$, and the tenth
 with the most carries $0.68$, $0.74$, $0.80$. What the second moment
 method now yields is only the Paley--Zygmund bound $\P(S_n\ge\frac12\E[S_n])\ge\E[S_n]^2/(4\E[S_n^2])\ge
@@ -1456,7 +1495,7 @@ $n$ & samples & mean & median & $\P(S\ge\text{mean})$ & $\P(S\ge\text{mean}/2)$ 
 $\mathrm{Var}(\log S)$ grows over the whole range, by about $1.5$ per unit of $\log\log n$, whereas in the
 balanced market it decreases (from $0.37$ at $n=25$ to $0.21$ at $n=400$); this is the basis of
 Conjecture~\ref{conj:typical}. A growth like a multiple of $\log\log n$ is far too slow for simulation to
-settle. On the other hand $\P(S\ge\text{mean}/2)$ stays near one half over this range (the second reader's
+settle. On the other hand $\P(S\ge\text{mean}/2)$ stays near one half over this range (the independent
 samples give $0.557$, $0.626$, $0.525$ at $n=50,100,200$), so the table gives no support to
 $S_n/\E[S_n]\to0$; that is why it is stated as a question. In the balanced market, by contrast, a
 computer-checked proof made public by Cowgill as a Lean repository in November 2026~\cite{Cow26} establishes
@@ -1467,17 +1506,17 @@ statement to Lennon's dissertation and says that~\cite{LP09} asks it. We have no
 $d\approx2\sqrt n/\log n$, is the threshold $d\ge\sqrt n\,(\log n)^{-\gamma}$, $\gamma<1$, of
 \cite[Theorem~1.6]{Pit17} up to a power of $\log n$.
 
-\section*{How this work was carried out}
+\section*{Use of an AI system}
 
 This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the
-author's direction and step-by-step guidance. The author chose the problem, set the approach at each stage,
-decided which results to pursue, and required independent re-derivations, exact computations and adversarial
+author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue, set
+the standards of verification, and required independent re-derivations, exact computations and adversarial
 readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to
-write the formal (Lean) proofs and the programs, to run the computations and to help draft the text. For
+write the formal (Lean) proofs and the programs, to run the computations and to draft the text. For
 ideation and for checks the author uses Anthropic's Claude models and his own tool, Economic Modeling Studio
-(``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}. The checks made for this paper,
-and their limits, are described in Section~\ref{sec:num}. The results have not yet been peer reviewed. The
-author is responsible for the content and for any errors. The code and the verification scripts are available at \url{https://github.com/tatashbar/stable-matching-second-moment}.
+(``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}. The
+author is responsible for the content and for any errors. The results have not yet been peer reviewed.
+The code and the verification scripts are available at \url{https://github.com/tatashbar/stable-matching-second-moment}.
 
 \begin{thebibliography}{99}
 
@@ -1511,3 +1550,4 @@ Theorem~1.3 are on page~6, the conjecture is on page~7, and Theorem~1.6 is on pa
 \end{thebibliography}
 
 \end{document}
+
