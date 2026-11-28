@@ -1,0 +1,17 @@
+PASS (a) Proposition 1 (1-g = u v - [same type] p q = l v + p w)  max error 2.2e-16
+PASS (b) worker coefficient s w + s_A q  max error 1.8e-15
+PASS (c1) G closed form  max rel error 4.2e-16
+PASS (c2) G >= (1 - e^-s - s e^-c)/(c s)  max (lower - G)/G = -1.50e-12
+PASS (c3) G <= F(s) F(c)  max (G - upper)/upper = -3.72e-11
+PASS (c4) E_triangle[(w+q)^2] <= 6/c^2  max excess -1.87e-05
+PASS (d) Z = B(n,b) B(a,n+b-a)  max rel error 4.4e-16
+PASS (e1) Lam: gamma form = product form  max log error 1.3e-08
+PASS (e2) Lam >= n^2/252 on sqrt n <= a <= n/2, 2 <= b <= n/(4a)  min Lam/(n^2/252) = 21.64
+PASS (f1) c(a,b): gamma form = product form  max log error 1.3e-09
+PASS (f2) c(a,b) <= (n/(n-a)) exp(-b(a-1)/(n-1))  max log excess 1.48e-12
+PASS (g) n=100: sum <= n(1+L) [516.7 <= 560.5], I0 <= 2/(L(n+1)) + e^(1-sqrt n) [2.011e-03 <= 4.423e-03], constant 2.099 <= 5.9
+PASS (g) n=1000: sum <= n(1+L) [7483.5 <= 7907.8], I0 <= 2/(L(n+1)) + e^(1-sqrt n) [1.370e-04 <= 2.892e-04], constant 2.053 <= 5.9
+PASS (g) n=10000: sum <= n(1+L) [97874.1 <= 102103.4], I0 <= 2/(L(n+1)) + e^(1-sqrt n) [1.038e-05 <= 2.171e-05], constant 2.031 <= 5.9
+PASS (g) n=100000: sum <= n(1+L) [1209012.6 <= 1251292.5], I0 <= 2/(L(n+1)) + e^(1-sqrt n) [8.357e-07 <= 1.737e-06], constant 2.021 <= 5.9
+PASS (h) shift lemma, exponent <= 7  max exponent seen 2.232
+ALL PASS

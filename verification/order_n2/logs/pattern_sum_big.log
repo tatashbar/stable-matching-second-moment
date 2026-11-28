@@ -1,0 +1,42 @@
+n = 800  L = 6.685  grid 68 nodes (A0=40, ratio=1.12)
+  sum R = 204.3   /n = 0.2554   /(e^-2 n) = 1.8869   L/2 - log L = 1.4425   L/2 = 3.342
+  comparable part = 74.6 ( /(n/L) = 0.6233 )   parts: central 0.0870 n, far 0.0366 n, mid 0.1317 n
+  implied E[S^2]/E[S]^2 with E[S] = n/(e L): 4.663   /L = 0.6975   /L^2 = 0.1043  (1/(2e) = 0.1839)
+n = 800  L = 6.685  grid 93 nodes (A0=40, ratio=1.06)
+  sum R = 203.9   /n = 0.2549   /(e^-2 n) = 1.8834   L/2 - log L = 1.4425   L/2 = 3.342
+  comparable part = 74.48 ( /(n/L) = 0.6223 )   parts: central 0.0870 n, far 0.0367 n, mid 0.1312 n
+  implied E[S^2]/E[S]^2 with E[S] = n/(e L): 4.654   /L = 0.6963   /L^2 = 0.1042  (1/(2e) = 0.1839)
+n = 3200  L = 8.071  grid 80 nodes (A0=40, ratio=1.12)
+  sum R = 996.5   /n = 0.3114   /(e^-2 n) = 2.3009   L/2 - log L = 1.9472   L/2 = 4.035
+  comparable part = 254.1 ( /(n/L) = 0.6408 )   parts: central 0.0916 n, far 0.0327 n, mid 0.1871 n
+  implied E[S^2]/E[S]^2 with E[S] = n/(e L): 6.839   /L = 0.8473   /L^2 = 0.1050  (1/(2e) = 0.1839)
+n = 10000  L = 9.210  grid 90 nodes (A0=40, ratio=1.12)
+  sum R = 3641   /n = 0.3641   /(e^-2 n) = 2.6901   L/2 - log L = 2.3848   L/2 = 4.605
+  comparable part = 705.9 ( /(n/L) = 0.6502 )   parts: central 0.0921 n, far 0.0314 n, mid 0.2405 n
+  implied E[S^2]/E[S]^2 with E[S] = n/(e L): 9.117   /L = 0.9899   /L^2 = 0.1075  (1/(2e) = 0.1839)
+n = 100000  L = 11.513  grid 111 nodes (A0=40, ratio=1.12)
+  sum R = 4.821e+04   /n = 0.4821   /(e^-2 n) = 3.5620   L/2 - log L = 3.3130   L/2 = 5.756
+  comparable part = 5762 ( /(n/L) = 0.6633 )   parts: central 0.0917 n, far 0.0329 n, mid 0.3574 n
+  implied E[S^2]/E[S]^2 with E[S] = n/(e L): 15.087   /L = 1.3104   /L^2 = 0.1138  (1/(2e) = 0.1839)
+n = 1000000  L = 13.816  grid 131 nodes (A0=40, ratio=1.12)
+  sum R = 6.093e+05   /n = 0.6093   /(e^-2 n) = 4.5019   L/2 - log L = 4.2820   L/2 = 6.908
+  comparable part = 4.869e+04 ( /(n/L) = 0.6727 )   parts: central 0.0903 n, far 0.0306 n, mid 0.4884 n
+  implied E[S^2]/E[S]^2 with E[S] = n/(e L): 22.880   /L = 1.6561   /L^2 = 0.1199  (1/(2e) = 0.1839)
+pattern_sum.py:84: RuntimeWarning: invalid value encountered in log
+  return M + np.log(np.sum(ws[:, None] * wa[None, :] * np.exp(tot - M)))
+n = 100000000  L = 18.421  grid 171 nodes (A0=40, ratio=1.12)
+  sum R = nan   /n = nan   /(e^-2 n) = nan   L/2 - log L = 6.2969   L/2 = 9.210
+  comparable part = nan ( /(n/L) = nan )   parts: central 0.0866 n, far nan n, mid 0.7608 n
+  implied E[S^2]/E[S]^2 with E[S] = n/(e L): nan   /L = nan   /L^2 = nan  (1/(2e) = 0.1839)
+pattern_sum.py:84: RuntimeWarning: invalid value encountered in log
+  return M + np.log(np.sum(ws[:, None] * wa[None, :] * np.exp(tot - M)))
+n = 10000000000  L = 23.026  grid 212 nodes (A0=40, ratio=1.12)
+  sum R = nan   /n = nan   /(e^-2 n) = nan   L/2 - log L = 8.3763   L/2 = 11.513
+  comparable part = nan ( /(n/L) = nan )   parts: central 0.0959 n, far nan n, mid 1.0275 n
+  implied E[S^2]/E[S]^2 with E[S] = n/(e L): nan   /L = nan   /L^2 = nan  (1/(2e) = 0.1839)
+pattern_sum.py:84: RuntimeWarning: invalid value encountered in log
+  return M + np.log(np.sum(ws[:, None] * wa[None, :] * np.exp(tot - M)))
+n = 1000000000000  L = 27.631  grid 253 nodes (A0=40, ratio=1.12)
+  sum R = nan   /n = nan   /(e^-2 n) = nan   L/2 - log L = 10.4966   L/2 = 13.816
+  comparable part = nan ( /(n/L) = nan )   parts: central 0.0918 n, far nan n, mid 1.3212 n
+  implied E[S^2]/E[S]^2 with E[S] = n/(e L): nan   /L = nan   /L^2 = nan  (1/(2e) = 0.1839)

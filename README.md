@@ -60,10 +60,14 @@ Executive Board, or IMF management.
 ## Contents
 
 - `paper/`: the paper (PDF and LaTeX source).
-- The verification archive (exact small-n values, simulations, checks of the inequalities used) will be
-  added to this repository.
+- `verification/`: the verification archive: exact values of E[S_n] and E[S_n^2] for n <= 5 by two
+  independently written programs, enumeration of all profiles for n = 2 and 3, tests of the identities and
+  inequalities used, the constants of the theorems, the simulation tables with seeds, and the two Lean files
+  with their pull-request links. `python run_all.py` runs 39 commands (about an hour on a loaded machine);
+  see `verification/README.md` for what is and is not rerun.
 
 ## Licence
 
-The paper and the other contents of this repository are licensed under the Creative Commons Attribution 4.0
-International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ . See `LICENSE`.
+The paper, the text and the data are licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ . The programs in `verification/` are
+licensed under the MIT License. See `LICENSE`.

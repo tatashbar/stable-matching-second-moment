@@ -1,0 +1,79 @@
+n = 50, 6000 planted samples, E[S | M0 stable] = 9.38 (se 0.13); sqrt n = 7.1, n/log n = 12.8
+class                               simulated  formula F  old bound O
+all M' != M0                            8.379      9.039        6.032
+comparable (a = 0 or b = 0)             6.143      6.601        4.089
+not comparable (a, b >= 2)              2.235      2.438        1.943
+m in [2, 3)                             0.841      0.865        0.961
+m in [3, 7)                             2.554      2.628        2.762
+m in [7, 14)                            3.415      3.662        2.176
+m in [14, 28)                           1.509      1.807        0.133
+m in [28, 51)                           0.060      0.076        0.000
+m >= 2 sqrt n, comparable               0.991      1.214        0.021
+m >= 2 sqrt n, min(a,b) >= 2            0.303      0.354        0.053
+a b <= n/2                              7.772      8.363        5.779
+n/2 < a b <= 2n                         0.604      0.672        0.253
+a b > 2n                                0.003      0.005        0.000
+
+n = 100, 4000 planted samples, E[S | M0 stable] = 19.62 (se 0.42); sqrt n = 10.0, n/log n = 21.7
+class                               simulated  formula F  old bound O
+all M' != M0                           18.617     19.426       10.645
+comparable (a = 0 or b = 0)            11.686     12.155        5.998
+not comparable (a, b >= 2)              6.931      7.271        4.647
+m in [2, 5)                             2.263      2.335        2.495
+m in [5, 10)                            4.370      4.487        4.307
+m in [10, 20)                           7.271      7.450        3.638
+m in [20, 40)                           4.296      4.596        0.205
+m in [40, 101)                          0.418      0.559        0.000
+m >= 2 sqrt n, comparable               3.238      3.561        0.045
+m >= 2 sqrt n, min(a,b) >= 2            1.476      1.594        0.160
+a b <= n/2                             16.843     17.506       10.147
+n/2 < a b <= 2n                         1.756      1.900        0.497
+a b > 2n                                0.018      0.021        0.001
+
+n = 200, 3000 planted samples, E[S | M0 stable] = 44.92 (se 1.69); sqrt n = 14.1, n/log n = 37.7
+class                               simulated  formula F  old bound O
+all M' != M0                           43.921     42.189       19.150
+comparable (a = 0 or b = 0)            22.405     22.225        8.697
+not comparable (a, b >= 2)             21.516     19.965       10.452
+m in [2, 7)                             4.391      4.424        4.596
+m in [7, 14)                            8.697      8.462        7.610
+m in [14, 28)                          16.591     15.249        6.557
+m in [28, 56)                          11.782     11.255        0.387
+m in [56, 201)                          2.462      2.799        0.000
+m >= 2 sqrt n, comparable               8.080      8.286        0.046
+m >= 2 sqrt n, min(a,b) >= 2            5.318      4.984        0.246
+a b <= n/2                             38.150     36.957       18.175
+n/2 < a b <= 2n                         5.729      5.153        0.973
+a b > 2n                                0.042      0.079        0.001
+
+n = 400, 1500 planted samples, E[S | M0 stable] = 87.79 (se 3.45); sqrt n = 20.0, n/log n = 66.8
+class                               simulated  formula F  old bound O
+all M' != M0                           86.794     92.460       35.142
+comparable (a = 0 or b = 0)            38.066     40.615       12.516
+not comparable (a, b >= 2)             48.728     51.845       22.626
+m in [2, 10)                            8.185      8.511        8.639
+m in [10, 20)                          15.877     16.640       14.040
+m in [20, 40)                          29.011     31.554       11.817
+m in [40, 80)                          23.573     25.671        0.646
+m in [80, 401)                         10.147     10.084        0.000
+m >= 2 sqrt n, comparable              17.939     19.350        0.075
+m >= 2 sqrt n, min(a,b) >= 2           15.781     16.405        0.571
+a b <= n/2                             74.209     78.618       33.227
+n/2 < a b <= 2n                        12.380     13.575        1.911
+a b > 2n                                0.205      0.267        0.003
+
+n = 800, 500 planted samples, E[S | M0 stable] = 233.08 (se 19.27); sqrt n = 28.3, n/log n = 119.7
+class                               simulated  formula F  old bound O
+all M' != M0                          232.084    203.779       65.686
+comparable (a = 0 or b = 0)            82.218     74.437       17.917
+not comparable (a, b >= 2)            149.866    129.342       47.769
+m in [2, 14)                           16.664     15.794       15.744
+m in [14, 28)                          33.986     32.281       26.095
+m in [28, 56)                          72.060     64.882       22.549
+m in [56, 113)                         71.994     58.432        1.298
+m in [113, 801)                        37.380     32.390        0.000
+m >= 2 sqrt n, comparable              47.826     41.872        0.094
+m >= 2 sqrt n, min(a,b) >= 2           59.368     47.129        1.035
+a b <= n/2                            186.900    168.350       61.912
+n/2 < a b <= 2n                        44.364     34.615        3.769
+a b > 2n                                0.820      0.813        0.006

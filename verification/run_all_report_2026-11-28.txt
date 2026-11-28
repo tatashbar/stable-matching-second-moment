@@ -1,0 +1,156 @@
+E1: PASS  exit 0  1 s  python order_n2/exact_classes.py 2
+          cycle type (): P_e(sigma) = 25/144
+          cycle type ((2, 'A'),): P_e(sigma) = 1/144
+          cycle type ((2, 'B'),): P_e(sigma) = 1/144
+E2: PASS  exit 0  1 s  python order_n2/exact_classes.py 3
+          cycle type ((2, 'B'),): P_e(sigma) = 119/93312
+          cycle type ((3, 'A'),): P_e(sigma) = 1/4096
+          cycle type ((3, 'B'),): P_e(sigma) = 1/4096
+E4: PASS  exit 0  1 s  python order_n2/exact_classes_fast.py 4
+        T(3,0) = 61822247/1990656000 = 0.03105622
+        T(4,0) = 147392753/23887872000 = 0.00617019
+        E[S] = T(0,0) = 1.16666590;  E[S^2]/E[S]^2 = 1.123513;  E[S^2]/E[S] = 1.310764
+E6: PASS  exit 0  17 s  python independent_check/exact_pair_sr.py 4
+        T(2,2) = 674041/373248000 = 0.0018058797
+        T(3,0) = 61822247/1990656000 = 0.0310562182
+        T(4,0) = 147392753/23887872000 = 0.0061701918
+E8: PASS  exit 0  94 s  python independent_check/enum_sr.py enum 2
+      E[S]   = 25/24 = 1.0416666666666667
+      E[S^2] = 9/8 = 1.125
+      histogram of S: {1: 276, 2: 12}
+E10: PASS  exit 0  2 s  python first_bounds/exact_pair_fast.py 3
+      ((3, 'A'),) 1/4096
+      ((3, 'B'),) 1/4096
+      n 3 pair formula: 40657/31104 exact: 40657/31104 True
+E11: PASS  exit 0  56 s  python first_bounds/exact_lb.py 2 3
+        E[S] from J_0: 4277/3888 known 4277/3888 True
+        lower bound  : 4645609/3888000 1.194858281893004  exact E[S^2]: 40657/31104 1.30713091563786  ok: True
+        off-diagonal part: bound 0.094806841563786 exact 0.20707947530864199
+E12: PASS  exit 0  2 s  python first_bounds/exact_gen_d.py 2 2 brute
+      n=2 d=2: E[S] = 49/48 (1.020833);  pair formula E[S^2] = 17/16 (1.062500);  Lemma 4 bound = 11267/10800 (1.043241)  ok: True
+         brute force over all profiles: E[S] = 49/48, E[S^2] = 17/16;  match: True
+I1: PASS  exit 0  108 s  python order_n2/check_identities.py
+      PASS (g) n=100000: sum <= n(1+L) [1209012.6 <= 1251292.5], I0 <= 2/(L(n+1)) + e^(1-sqrt n) [8.357e-07 <= 1.737e-06], constant 2.021 <= 5.9
+      PASS (h) shift lemma, exponent <= 7  max exponent seen 2.232
+      ALL PASS
+I2: PASS  exit 0  355 s  python independent_check/spot_sr.py
+      10g. n=1e+13: classes in Reg = 1.67e+13 (notes' lower bound 1.42e+13; nL/8 = 3.742e+13); constant proved at this n: E[S^2] >= 7.28e-07 n^2
+      10g. n=1e+16: classes in Reg = 2.483e+16 (notes' lower bound 2.233e+16; nL/8 = 4.605e+16); constant proved at this n: E[S^2] >= 8.85e-07 n^2
+      10g. n=1e+20: classes in Reg = 3.58e+20 (notes' lower bound 3.33e+20; nL/8 = 5.756e+20); constant proved at this n: E[S^2] >= 1.03e-06 n^2
+I3: PASS  exit 0  2 s  python independent_check/classbound_small.py
+         T(5,0) exact 0.003025   (class (n,0): separate bound)
+         T(2,2) exact 0.005918   U(a,b) 0.544541   ratio 0.0109
+         T(3,2) exact 0.000442   U(a,b) 0.181514   ratio 0.0024
+C1: PASS  exit 0  9 s  python order_n2/l2_constant.py
+        n = 1e+05: P(Good) >= 0.9375 (need 7/8 = 0.875);  kappa0 E[q_u] <= 4.0288 (need 4.1);  gam0^m >= 0.9801 (need 0.97)
+        n = 1e+07: P(Good) >= 0.9375 (need 7/8 = 0.875);  kappa0 E[q_u] <= 4.0187 (need 4.1);  gam0^m >= 0.9800 (need 0.97)
+        n = 1e+09: P(Good) >= 0.9375 (need 7/8 = 0.875);  kappa0 E[q_u] <= 4.0146 (need 4.1);  gam0^m >= 0.9799 (need 0.97)
+C2: PASS  exit 0  7 s  python first_bounds/explicit_consts.py
+      tau nonincreasing in n: True max 3.7087691068174755
+      upper nonincreasing in n: True max 4.403647317111396
+      1/lower at n=100: 6532.2957225279915
+C3: PASS  exit 0  18 s  python first_bounds/chain_bound.py 1 100 200 400 800
+           200 |      85.6441 |     7.2590 | 0.01135 | 0.05399
+           400 |     404.8680 |    16.7784 | 0.01517 | 0.05783
+           800 |    1705.7551 |    34.8334 | 0.01782 | 0.05996
+T1a: PASS  exit 0  16 s  python order_n2/compare_ab.py order_n2/data/planted_ab_n50_seed11.npz
+      a b <= n/2                              7.772      8.363        5.779
+      n/2 < a b <= 2n                         0.604      0.672        0.253
+      a b > 2n                                0.003      0.005        0.000
+T1b: PASS  exit 0  55 s  python order_n2/compare_ab.py order_n2/data/planted_ab_n100_seed12.npz
+      a b <= n/2                             16.843     17.506       10.147
+      n/2 < a b <= 2n                         1.756      1.900        0.497
+      a b > 2n                                0.018      0.021        0.001
+T1c: PASS  exit 0  126 s  python order_n2/compare_ab.py order_n2/data/planted_ab_n200_seed13.npz
+      a b <= n/2                             38.150     36.957       18.175
+      n/2 < a b <= 2n                         5.729      5.153        0.973
+      a b > 2n                                0.042      0.079        0.001
+G1: PASS  exit 0  66 s  python order_n2/pattern_sum_big.py 800
+        sum R = 204.3   /n = 0.2554   /(e^-2 n) = 1.8869   L/2 - log L = 1.4425   L/2 = 3.342
+        comparable part = 74.6 ( /(n/L) = 0.6233 )   parts: central 0.0870 n, far 0.0366 n, mid 0.1317 n
+        implied E[S^2]/E[S]^2 with E[S] = n/(e L): 4.663   /L = 0.6975   /L^2 = 0.1043  (1/(2e) = 0.1839)
+G2: PASS  exit 0  64 s  python order_n2/pattern_sum_big.py 3200
+        sum R = 996.5   /n = 0.3114   /(e^-2 n) = 2.3009   L/2 - log L = 1.9472   L/2 = 4.035
+        comparable part = 254.1 ( /(n/L) = 0.6408 )   parts: central 0.0916 n, far 0.0327 n, mid 0.1871 n
+        implied E[S^2]/E[S]^2 with E[S] = n/(e L): 6.839   /L = 0.8473   /L^2 = 0.1050  (1/(2e) = 0.1839)
+G3: PASS  exit 0  33 s  python order_n2/pattern_sum_big.py 1e4
+        sum R = 3641   /n = 0.3641   /(e^-2 n) = 2.6901   L/2 - log L = 2.3848   L/2 = 4.605
+        comparable part = 705.9 ( /(n/L) = 0.6502 )   parts: central 0.0921 n, far 0.0314 n, mid 0.2405 n
+        implied E[S^2]/E[S]^2 with E[S] = n/(e L): 9.117   /L = 0.9899   /L^2 = 0.1075  (1/(2e) = 0.1839)
+U1: PASS  exit 0  38 s  python order_n2/check_upper_structure.py order_n2/data/planted_ab_n100_seed12.npz 7.46
+      a in [20,40):  0.05 (   10.8)   0.02 (    2.3)   0.01 (    0.5)   0.00 (    0.0)     -                -           
+      a in [40,101):  0.00 (    1.4)   0.00 (    0.1)     -                -                -                -           
+      largest block ratio 0.31;  total: sum T = 138.9, sum Bare = 8686.1, ratio 0.016;  e^21 = 1.32e+09
+T2a: PASS  exit 0  10 s  python independent_check/analyze_sr.py independent_check/sim_n50_a.npz independent_check/sim_n50_b.npz
+         a in [ 32, 51) b in [  4,  8):    0.0000 |    0.0066 |    0.0876
+         a in [ 32, 51) b in [  8, 16):    0.0000 |    0.0000 |    0.0003
+         a in [ 32, 51) b in [ 16, 32):    0.0000 |    0.0000 |    0.0000
+T2b: PASS  exit 0  13 s  python independent_check/analyze_sr.py independent_check/sim_n100_a.npz
+         a in [ 64,101) b in [  8, 16):    0.0000 |    0.0000 |    0.0011
+         a in [ 64,101) b in [ 16, 32):    0.0000 |    0.0000 |    0.0000
+         a in [ 64,101) b in [ 32, 64):    0.0000 |    0.0000 |    0.0000
+T2c: PASS  exit 0  17 s  python independent_check/analyze_sr.py independent_check/sim_n200_a.npz
+         a in [128,201) b in [ 16, 32):    0.0000 |    0.0000 |    0.0000
+         a in [128,201) b in [ 32, 64):    0.0000 |    0.0000 |    0.0000
+         a in [128,201) b in [ 64,128):    0.0000 |    0.0000 |    0.0000
+T2d: PASS  exit 0  8 s  python independent_check/typical_sr.py
+      n=50 N=200000 mean=4.452 median=3 P(S>=mean)=0.308 P(S>=mean/2)=0.557 Var(log S)=0.671 | share of sum S^2 from the top 1% of markets 0.279, top 10% 0.
+      n=100 N=100000 mean=7.556 median=4 P(S>=mean)=0.334 P(S>=mean/2)=0.626 Var(log S)=0.909 | share of sum S^2 from the top 1% of markets 0.352, top 10% 0
+      n=200 N=40000 mean=13.155 median=8 P(S>=mean)=0.293 P(S>=mean/2)=0.525 Var(log S)=1.173 | share of sum S^2 from the top 1% of markets 0.397, top 10% 0
+T3: PASS  exit 0  8 s  python first_bounds/summarize.py
+      | 200 | 12030 | 13.067 (0.168) | 13.89 | 1400 | 39.97 (1.85) | 3.06 (0.15) | 0.577 | 0.296 |
+      | 400 | 3600 | 22.052 (0.521) | 24.56 | 1400 | 86.06 (3.18) | 3.90 (0.17) | 0.651 | 0.280 |
+      | 800 | 480 | 38.594 (3.024) | 44.03 | 240 | 173.32 (22.07) | 4.49 (0.67) | 0.672 | 0.251 |
+T4: PASS  exit 0  5 s  python first_bounds/typical_table.py
+      100  25000  7.46  4  0.326  0.625  0.90
+      200  12030  13.07  8  0.297  0.530  1.16
+      400  3600  22.05  12  0.293  0.516  1.40
+S1: PASS  exit 0  10 s  python order_n2/planted_ab.py 30 200 3 100 1
+      n=30 samples=200 (capped 0) E[S|M0]=5.845 (se 0.428) max S=46 time=4s
+        mean number of M' != M0: 4.845; comparable with M0 (a=0 or b=0): 3.955
+        saved order_n2/planted_ab_n30_seed1.npz
+S2: PASS  exit 0  187 s  python independent_check/sim_sr.py 30 2000 7 run_all_tmp_sim.npz
+      n = 30  N = 2000  seed = 7  overflow = 0  time = 161 s
+      E[S] = 3.0630 (0.0596)   E[S^2] = 16.497 (0.966)   E[S^2]/n^2 = 0.01833 (0.00107)   E[S^2]/E[S] = 5.386   max S = 27
+      check: sum of class totals + E[S] = 16.497
+E3: PASS  exit 0  516 s  python order_n2/exact_classes.py 4
+          cycle type ((3, 'B'),): P_e(sigma) = 61822247/1911029760000
+          cycle type ((4, 'A'),): P_e(sigma) = 65505979/11466178560000
+          cycle type ((4, 'B'),): P_e(sigma) = 65505979/11466178560000
+E5: PASS  exit 0  64 s  python order_n2/exact_classes_fast.py 5
+        T(4,0) = 25253857384319/1343692800000000 = 0.01879437
+        T(5,0) = 65853749124467/21767823360000000 = 0.00302528
+        E[S] = T(0,0) = 1.23780267;  E[S^2]/E[S]^2 = 1.165119;  E[S^2]/E[S] = 1.442187
+E7: PASS  exit 0  664 s  python independent_check/exact_pair_sr.py 5
+        T(3,2) = 24741849419/55987200000000 = 0.0004419197
+        T(4,0) = 25253857384319/1343692800000000 = 0.0187943683
+        T(5,0) = 65853749124467/21767823360000000 = 0.0030252795
+E9: PASS  exit 0  82 s  python independent_check/enum_sr.py enum 3
+      E[S]   = 4277/3888 = 1.100051440329218
+      E[S^2] = 40657/31104 = 1.30713091563786
+      histogram of S: {1: 16185888, 2: 1667520, 3: 62496}
+E10b: PASS  exit 0  518 s  python first_bounds/exact_pair_fast.py 4
+      ((4, 'A'),) 65505979/11466178560000
+      ((4, 'B'),) 65505979/11466178560000
+      n 4 pair formula: 3652990993/2388787200 exact: 3652990993/2388787200 True
+T1d: PASS  exit 0  247 s  python order_n2/compare_ab.py order_n2/data/planted_ab_n400_seed14.npz
+      a b <= n/2                             74.209     78.618       33.227
+      n/2 < a b <= 2n                        12.380     13.575        1.911
+      a b > 2n                                0.205      0.267        0.003
+T1e: PASS  exit 0  530 s  python order_n2/compare_ab.py order_n2/data/planted_ab_n800_seed15.npz
+      a b <= n/2                            186.900    168.350       61.912
+      n/2 < a b <= 2n                        44.364     34.615        3.769
+      a b > 2n                                0.820      0.813        0.006
+G4: PASS  exit 0  66 s  python order_n2/pattern_sum_big.py 1e5
+        sum R = 4.821e+04   /n = 0.4821   /(e^-2 n) = 3.5620   L/2 - log L = 3.3130   L/2 = 5.756
+        comparable part = 5762 ( /(n/L) = 0.6633 )   parts: central 0.0917 n, far 0.0329 n, mid 0.3574 n
+        implied E[S^2]/E[S]^2 with E[S] = n/(e L): 15.087   /L = 1.3104   /L^2 = 0.1138  (1/(2e) = 0.1839)
+G5: PASS  exit 0  58 s  python order_n2/pattern_sum_big.py 1e6
+        sum R = 6.093e+05   /n = 0.6093   /(e^-2 n) = 4.5019   L/2 - log L = 4.2820   L/2 = 6.908
+        comparable part = 4.869e+04 ( /(n/L) = 0.6727 )   parts: central 0.0903 n, far 0.0306 n, mid 0.4884 n
+        implied E[S^2]/E[S]^2 with E[S] = n/(e L): 22.880   /L = 1.6561   /L^2 = 0.1199  (1/(2e) = 0.1839)
+U2: PASS  exit 0  28 s  python order_n2/check_upper_structure.py order_n2/data/planted_ab_n200_seed13.npz 13.07
+      a in [28,56):  0.09 (   41.9)   0.05 (   19.9)   0.02 (    2.4)   0.00 (    0.1)     -                -           
+      a in [56,201):  0.00 (   13.5)   0.00 (    1.9)   0.00 (    0.0)     -                -                -           
+      largest block ratio 0.33;  total: sum T = 574.1, sum Bare = 34649.3, ratio 0.017;  e^21 = 1.32e+09
+TOTAL: 39 commands, 0 failed, 4104 s; Python 3.11.0

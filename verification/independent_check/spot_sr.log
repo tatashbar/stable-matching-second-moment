@@ -1,0 +1,46 @@
+1. Proposition 1 (1-g = uv - t pq = lv + pw when same type): max abs error 2.22e-16
+2. 7b(ii) worker sums, from Lemma 2's g with the two firms j, j' removed: max abs error 1.78e-15
+3. G(c,s): max G/(F(s)F(c)) = 1.000000 (must be <= 1); max lower/G = 1.000000 (<= 1); closed form rel err 6.6e-13
+   G as triangle integral vs one-dimensional form: rel err 0.0e+00
+4a. log F(t-x) - log F(t) - x min(1/2, 1/(t-x)): max = 4.308e-15 (must be <= 0)
+4b. shift claim: max over random admissible eps of sum log F(t-eps_j)/F(t) = 2.3319 (claim: <= 7)
+   n=6 a=2 b=2  J/(B B) = 0.37313   exp(-ab/n) = 0.51342
+   n=8 a=3 b=2  J/(B B) = 0.34247   exp(-ab/n) = 0.47237
+   n=10 a=4 b=3  J/(B B) = 0.17657   exp(-ab/n) = 0.30119
+   n=12 a=2 b=5  J/(B B) = 0.31184   exp(-ab/n) = 0.43460
+   n=15 a=7 b=2  J/(B B) = 0.26488   exp(-ab/n) = 0.39324
+   n=20 a=10 b=5  J/(B B) = 0.02590   exp(-ab/n) = 0.08208
+   n=20 a=15 b=4  J/(B B) = 0.00454   exp(-ab/n) = 0.04979
+   n=30 a=20 b=9  J/(B B) = 0.00006   exp(-ab/n) = 0.00248
+   n=9 a=6 b=3  J/(B B) = 0.03223   exp(-ab/n) = 0.13534
+   n=40 a=37 b=2  J/(B B) = 0.00669   exp(-ab/n) = 0.15724
+5. max J/(B(a,n-a)B(b,n-b)) = 0.37313 (must be <= 1)
+6. c(a,b): gamma form vs product form, max abs log difference 1.7e-11; max log c - log bound = 4.729e-12 (<= 0)
+7. n=100: sum over classes (a,b<=n-1, not (0,0)) of d(a)d(b)c(a,b) = 427.6; bound 2n(1+log n) = 1121.0; ratio 0.381; sum/(n log n) = 0.929
+7. n=400: sum over classes (a,b<=n-1, not (0,0)) of d(a)d(b)c(a,b) = 2196.1; bound 2n(1+log n) = 5593.2; ratio 0.393; sum/(n log n) = 0.916
+7. n=1600: sum over classes (a,b<=n-1, not (0,0)) of d(a)d(b)c(a,b) = 10719.3; bound 2n(1+log n) = 26808.8; ratio 0.400; sum/(n log n) = 0.908
+7. n=6400: sum over classes (a,b<=n-1, not (0,0)) of d(a)d(b)c(a,b) = 50608.6; bound 2n(1+log n) = 124979.9; ratio 0.405; sum/(n log n) = 0.902
+8. n=100: I0 = 2.011250e-03, bound = 4.423355e-03, ratio 0.4547; (n+1) L I0 = 0.9355; total (vi) bound / (e^21 n^2) = 5.0083
+8. n=1000: I0 = 1.370120e-04, bound = 2.892404e-04, ratio 0.4737; (n+1) L I0 = 0.9474; total (vi) bound / (e^21 n^2) = 4.5791
+8. n=10000: I0 = 1.037687e-05, bound = 2.171255e-05, ratio 0.4779; (n+1) L I0 = 0.9558; total (vi) bound / (e^21 n^2) = 4.4343
+8. n=1000000: I0 = 6.999375e-08, bound = 1.447647e-07, ratio 0.4835; (n+1) L I0 = 0.9670; total (vi) bound / (e^21 n^2) = 4.2895
+9. class (n,0): max J/bound = 0.0176 (<= 1); (n+1) n e^(-sqrt(2n-2)) at n=100: 0.00782
+10a. Z = B(n,b) B(a,n+b-a): max rel err 0.0e+00
+10b. Lam formula (definition vs closed form): max abs log diff 1.2e-06 (lgamma rounding at n = 1e8 is about 1e-6); min Lam_lower/(n^2/252) with d = 1/3: 16.998 (>= 1)
+10c. E[T^2] c^2/6 on the triangle: max 0.8967 (<= 1)
+10d. E_U[q_u] Monte Carlo 0.66662 vs formula 0.66645
+10e. 0.97*(7/8)*exp(-4.1*8/7) = 0.00783; times 0.36*0.63 = 0.001776; (1/9) e^-1.25 /8 = 1/251.3; 0.0017/1008 = 1.687e-06
+10f. n=1e+04: P(Good) >= 0.9375 (need 0.875); kappa0 E[q_u] <= 4.0525 (need 4.1); gam0^m >= 0.9803 (need 0.97)
+10f. n=1e+05: P(Good) >= 0.9375 (need 0.875); kappa0 E[q_u] <= 4.0288 (need 4.1); gam0^m >= 0.9803 (need 0.97)
+10f. n=1e+07: P(Good) >= 0.9375 (need 0.875); kappa0 E[q_u] <= 4.0187 (need 4.1); gam0^m >= 0.9802 (need 0.97)
+10g. n=5e+06: classes in Reg = 7.674e+04 (notes' lower bound -1.178e+06; nL/8 = 9.641e+06); constant proved at this n: E[S^2] >= 1.26e-08 n^2
+10g. n=1e+07: classes in Reg = 9.147e+05 (notes' lower bound -1.592e+06; nL/8 = 2.015e+07); constant proved at this n: E[S^2] >= 7.21e-08 n^2
+10g. n=1e+08: classes in Reg = 3.476e+07 (notes' lower bound 9.719e+06; nL/8 = 2.303e+08); constant proved at this n: E[S^2] >= 2.41e-07 n^2
+10g. n=1e+10: classes in Reg = 8.7e+09 (notes' lower bound 6.198e+09; nL/8 = 2.878e+10); constant proved at this n: E[S^2] >= 4.89e-07 n^2
+10g. n=1e+13: classes in Reg = 1.67e+13 (notes' lower bound 1.42e+13; nL/8 = 3.742e+13); constant proved at this n: E[S^2] >= 7.28e-07 n^2
+10g. n=1e+16: classes in Reg = 2.483e+16 (notes' lower bound 2.233e+16; nL/8 = 4.605e+16); constant proved at this n: E[S^2] >= 8.85e-07 n^2
+10g. n=1e+20: classes in Reg = 3.58e+20 (notes' lower bound 3.33e+20; nL/8 = 5.756e+20); constant proved at this n: E[S^2] >= 1.03e-06 n^2
+
+real	3m58.940s
+user	0m0.046s
+sys	0m0.093s

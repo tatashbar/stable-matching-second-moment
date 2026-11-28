@@ -1,0 +1,9 @@
+n = 50  N = 160000  seed = 32  overflow = 0  time = 102 s
+E[S] = 4.4591 (0.0118)   E[S^2] = 42.336 (0.513)   E[S^2]/n^2 = 0.01693 (0.00021)   E[S^2]/E[S] = 9.494   max S = 202
+check: sum of class totals + E[S] = 42.336
+n = 100  N = 100000  seed = 41  overflow = 0  time = 257 s
+E[S] = 7.5558 (0.0302)   E[S^2] = 148.066 (3.110)   E[S^2]/n^2 = 0.01481 (0.00031)   E[S^2]/E[S] = 19.596   max S = 380
+check: sum of class totals + E[S] = 148.066
+n = 200  N = 40000  seed = 51  overflow = 0  time = 339 s
+E[S] = 13.1548 (0.0950)   E[S^2] = 533.943 (16.394)   E[S^2]/n^2 = 0.01335 (0.00041)   E[S^2]/E[S] = 40.589   max S = 542
+check: sum of class totals + E[S] = 533.943

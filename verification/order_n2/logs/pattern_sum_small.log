@@ -1,0 +1,36 @@
+n = 100  L = 4.605  cut a*b <= 14.0 n
+naive E[S | M0 stable] - 1 = sum over (a,b) != (0,0) of R(a,b) = 19.4265   ( /n = 0.1943 )
+  comparable pairs (b = 0 or a = 0): 12.1554   central (a, b <= sqrt n): 9.4724
+  25% of the sum is at m <= 7   (sqrt n = 10.0, n/L = 21.7)
+  50% of the sum is at m <= 13   (sqrt n = 10.0, n/L = 21.7)
+  75% of the sum is at m <= 20   (sqrt n = 10.0, n/L = 21.7)
+  90% of the sum is at m <= 29   (sqrt n = 10.0, n/L = 21.7)
+  99% of the sum is at m <= 47   (sqrt n = 10.0, n/L = 21.7)
+    R(2,0) = 0.4598   d(a)d(b) exp(-2ab/n) = 0.5
+n = 200  L = 5.298  cut a*b <= 14.0 n
+naive E[S | M0 stable] - 1 = sum over (a,b) != (0,0) of R(a,b) = 42.1893   ( /n = 0.2109 )
+  comparable pairs (b = 0 or a = 0): 22.2247   central (a, b <= sqrt n): 18.1299
+  25% of the sum is at m <= 12   (sqrt n = 14.1, n/L = 37.7)
+  50% of the sum is at m <= 20   (sqrt n = 14.1, n/L = 37.7)
+  75% of the sum is at m <= 32   (sqrt n = 14.1, n/L = 37.7)
+  90% of the sum is at m <= 48   (sqrt n = 14.1, n/L = 37.7)
+  99% of the sum is at m <= 83   (sqrt n = 14.1, n/L = 37.7)
+    R(2,0) = 0.4765   d(a)d(b) exp(-2ab/n) = 0.5
+n = 400  L = 5.991  cut a*b <= 14.0 n
+naive E[S | M0 stable] - 1 = sum over (a,b) != (0,0) of R(a,b) = 92.4596   ( /n = 0.2311 )
+  comparable pairs (b = 0 or a = 0): 40.6147   central (a, b <= sqrt n): 35.7439
+  25% of the sum is at m <= 18   (sqrt n = 20.0, n/L = 66.8)
+  50% of the sum is at m <= 32   (sqrt n = 20.0, n/L = 66.8)
+  75% of the sum is at m <= 53   (sqrt n = 20.0, n/L = 66.8)
+  90% of the sum is at m <= 82   (sqrt n = 20.0, n/L = 66.8)
+  99% of the sum is at m <= 149   (sqrt n = 20.0, n/L = 66.8)
+    R(2,0) = 0.4865   d(a)d(b) exp(-2ab/n) = 0.5
+n = 800  L = 6.685  cut a*b <= 14.0 n
+naive E[S | M0 stable] - 1 = sum over (a,b) != (0,0) of R(a,b) = 203.7788   ( /n = 0.2547 )
+  comparable pairs (b = 0 or a = 0): 74.4367   central (a, b <= sqrt n): 69.6161
+  25% of the sum is at m <= 29   (sqrt n = 28.3, n/L = 119.7)
+  50% of the sum is at m <= 50   (sqrt n = 28.3, n/L = 119.7)
+  75% of the sum is at m <= 86   (sqrt n = 28.3, n/L = 119.7)
+  90% of the sum is at m <= 141   (sqrt n = 28.3, n/L = 119.7)
+  99% of the sum is at m <= 269   (sqrt n = 28.3, n/L = 119.7)
+    R(2,0) = 0.4924   d(a)d(b) exp(-2ab/n) = 0.5

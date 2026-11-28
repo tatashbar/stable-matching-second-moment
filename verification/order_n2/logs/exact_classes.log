@@ -1,0 +1,43 @@
+n = 2: sum over classes = 9/8 = 1.125000;  exact E[S^2] = 9/8;  equal: True
+  class (a,b):   T(a,b) exact            = decimal     Bare(a,b)    T/Bare
+  (0,0)   25/24                        = 1.041667   (this is E[S])
+  (0,2)   1/24                         = 0.041667   (edge class, treated separately in the proof)
+  (2,0)   1/24                         = 0.041667   (edge class, treated separately in the proof)
+  symmetry T(a,b) = T(b,a): True
+    cycle type (): P_e(sigma) = 25/144
+    cycle type ((2, 'A'),): P_e(sigma) = 1/144
+    cycle type ((2, 'B'),): P_e(sigma) = 1/144
+n = 3: sum over classes = 40657/31104 = 1.307131;  exact E[S^2] = 40657/31104;  equal: True
+  class (a,b):   T(a,b) exact            = decimal     Bare(a,b)    T/Bare
+  (0,0)   4277/3888                    = 1.100051   (this is E[S])
+  (0,2)   119/1296                     = 0.091821     3.05818   0.0300
+  (0,3)   3/256                        = 0.011719   (edge class, treated separately in the proof)
+  (2,0)   119/1296                     = 0.091821     3.05818   0.0300
+  (3,0)   3/256                        = 0.011719   (edge class, treated separately in the proof)
+  symmetry T(a,b) = T(b,a): True
+    cycle type (): P_e(sigma) = 4277/93312
+    cycle type ((2, 'A'),): P_e(sigma) = 119/93312
+    cycle type ((2, 'B'),): P_e(sigma) = 119/93312
+    cycle type ((3, 'A'),): P_e(sigma) = 1/4096
+    cycle type ((3, 'B'),): P_e(sigma) = 1/4096
+n = 4: sum over classes = 3652990993/2388787200 = 1.529224;  exact E[S^2] = 3652990993/2388787200;  equal: True
+  class (a,b):   T(a,b) exact            = decimal     Bare(a,b)    T/Bare
+  (0,0)   290303809/248832000          = 1.166666   (this is E[S])
+  (0,2)   53430361/373248000           = 0.143150     2.33309   0.0614
+  (0,3)   61822247/1990656000          = 0.031056     3.11079   0.0100
+  (0,4)   147392753/23887872000        = 0.006170   (edge class, treated separately in the proof)
+  (2,0)   53430361/373248000           = 0.143150     2.33309   0.0614
+  (2,2)   674041/373248000             = 0.001806     0.38885   0.0046
+  (3,0)   61822247/1990656000          = 0.031056     3.11079   0.0100
+  (4,0)   147392753/23887872000        = 0.006170   (edge class, treated separately in the proof)
+  symmetry T(a,b) = T(b,a): True
+    cycle type (): P_e(sigma) = 290303809/29859840000
+    cycle type ((2, 'A'),): P_e(sigma) = 53430361/268738560000
+    cycle type ((2, 'A'), (2, 'A')): P_e(sigma) = 98267569/17199267840000
+    cycle type ((2, 'A'), (2, 'B')): P_e(sigma) = 674041/268738560000
+    cycle type ((2, 'B'),): P_e(sigma) = 53430361/268738560000
+    cycle type ((2, 'B'), (2, 'B')): P_e(sigma) = 98267569/17199267840000
+    cycle type ((3, 'A'),): P_e(sigma) = 61822247/1911029760000
+    cycle type ((3, 'B'),): P_e(sigma) = 61822247/1911029760000
+    cycle type ((4, 'A'),): P_e(sigma) = 65505979/11466178560000
+    cycle type ((4, 'B'),): P_e(sigma) = 65505979/11466178560000

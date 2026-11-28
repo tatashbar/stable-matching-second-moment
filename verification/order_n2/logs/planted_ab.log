@@ -1,0 +1,15 @@
+n=50 samples=6000 (capped 0) E[S|M0]=9.379 (se 0.128) max S=154 time=27s
+  mean number of M' != M0: 8.379; comparable with M0 (a=0 or b=0): 6.143
+  saved planted_ab_n50_seed11.npz
+n=100 samples=4000 (capped 0) E[S|M0]=19.617 (se 0.421) max S=704 time=51s
+  mean number of M' != M0: 18.617; comparable with M0 (a=0 or b=0): 11.686
+  saved planted_ab_n100_seed12.npz
+n=200 samples=3000 (capped 0) E[S|M0]=44.921 (se 1.692) max S=3072 time=175s
+  mean number of M' != M0: 43.921; comparable with M0 (a=0 or b=0): 22.405
+  saved planted_ab_n200_seed13.npz
+n=400 samples=1500 (capped 0) E[S|M0]=87.794 (se 3.448) max S=1664 time=431s
+  mean number of M' != M0: 86.794; comparable with M0 (a=0 or b=0): 38.066
+  saved planted_ab_n400_seed14.npz
+n=800 samples=500 (capped 0) E[S|M0]=233.084 (se 19.272) max S=4888 time=1391s
+  mean number of M' != M0: 232.084; comparable with M0 (a=0 or b=0): 82.218
+  saved planted_ab_n800_seed15.npz
