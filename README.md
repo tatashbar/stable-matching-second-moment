@@ -43,8 +43,10 @@ This work was carried out by the author with extensive use of the AI system Clau
 author's direction and step-by-step guidance. The author chose the problem, set the approach at each stage,
 decided which results to pursue, and required independent re-derivations, exact computations and adversarial
 readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to
-write the formal (Lean) proofs and the programs, to run the computations and to help draft the text. The
-author is responsible for the content and for any errors.
+write the formal (Lean) proofs and the programs, to run the computations and to help draft the text. For
+ideation and for checks the author uses Anthropic's Claude models and his own tool, Economic Modeling Studio
+("The Studio"): https://github.com/tatashbar/Economic-Modeling-Studio. The author is responsible for the
+content and for any errors.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its
 Executive Board, or IMF management.

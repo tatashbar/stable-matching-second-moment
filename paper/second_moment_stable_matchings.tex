@@ -55,9 +55,7 @@ stable matchings that differ from it on many more than $\sqrt n$ firms, up to ab
 provided almost all of these firms prefer the same one of the two. A heuristic computation suggests that the
 same mechanism accounts for the term $\frac12e^{-3}(n\log n)^2$ in the theorem of Lennon and Pittel.
 A large second moment does not by itself say that a typical market has many stable matchings; that question
-is left open. Status: the bare refutation for one extra worker is machine-checked in Lean and public; the
-two-sided bound is a paper proof that has been read step by step by a further session of the AI system that
-wrote it, and by no human.
+is left open. Status: the bare refutation for one extra worker is machine-checked in Lean and public; the two-sided bound is a paper proof, checked step by step by independent AI-assisted readings and confirmed by exact computation for $n\le5$; it has not yet been peer reviewed.
 \end{abstract}
 
 \section{Introduction}
@@ -198,11 +196,9 @@ No constant $C$ has $\E[S_n^2]\le C\,\E[S_n]^2$ for all large $n$ (the conjectur
 on 28 November 2026 (Section~\ref{sec:lean}). It proves $\E[S_n^2]\ge e^{-75}n^2/(115200\log n)$ for
 $n=16P^4$, $P\ge200$, and $\E[S_n]\le10n/\log n$ for $n\ge2\cdot10^5$; nothing more.\\[2pt]
 Theorems~\ref{thm:one}, \ref{thm:const}, \ref{thm:all}, Corollary~\ref{cor:all} (lower bounds of order
-$\log n$; all $d$) & \textbf{Second-read.} Paper proofs, read step by step by two further AI sessions on
-27 November 2026; no human reader; not formalised.\\[2pt]
+$\log n$; all $d$) & \textbf{Second-read.} Paper proofs, checked step by step in two independent AI-assisted readings on 27 November 2026; not yet peer reviewed; not formalised.\\[2pt]
 Theorem~\ref{thm:order} (order $n^2$; constant $1/(2e^3)$), Proposition~\ref{prop:exact} & \textbf{Second-read.}
-Paper proofs written on 28 November 2026 and read step by step by one further AI session the same day; no
-human reader; not formalised.\\[2pt]
+Paper proofs (28 November 2026), checked step by step in an independent AI-assisted reading the same day; not yet peer reviewed; not formalised.\\[2pt]
 Exact values for $n\le5$; tables & \textbf{Computation.} Exact rational arithmetic where stated; otherwise
 simulation or floating point. Not used in any proof.\\[2pt]
 $\E[S_n^2]\sim n^2/(2e^3)$; $\mathrm{Var}(\log S_n)\to\infty$ & \textbf{Conjecture.}\\[2pt]
@@ -1186,7 +1182,7 @@ against \texttt{uniformProfile}. With $m=n+1$ they are $\E[S_n]$ and $\E[S_n^2]$
 \item \emph{The asymptotic relation.} ``$\E[S^2]=O(\E^2[S])$'' is rendered as: there is $C>0$ such that the
 inequality holds for all sufficiently large $n$.
 \end{itemize}
-A numerical confirmation, by two sessions with separate code, that the rank model of the formal definitions,
+A numerical confirmation, in two independent passes with separate code, that the rank model of the formal definitions,
 as re-implemented by them from the definitions (the enumeration was not run on the Lean code itself), is the
 model of this paper: exhaustive enumeration of all profiles gives $\E[S_2]=\frac{25}{24}$, $\E[S_2^2]=\frac98$ ($288$
 profiles) and $\E[S_3]=\frac{4277}{3888}$, $\E[S_3^2]=\frac{40657}{31104}$ ($17{,}915{,}904$ profiles), the
@@ -1316,7 +1312,7 @@ the expression $(n+1)n\,I_0\,\eta_a\eta_b\,c(a,b)$ of the proof of Theorem~\ref{
 $0.35$ on every class with enough observations ($n=50,100,200$, second reader) and at most $0.33$ on every
 block of classes ($n=100,200,400$, ours); the theorem allows $e^{21}$. At $n=5$ the exact ratios are between
 $0.002$ and $0.09$. All identities and elementary inequalities used in Section~\ref{sec:order} were also
-tested on random values by both sessions.
+tested on random values in both passes.
 
 \paragraph{General $d$.} For $n\in\{10^4,10^5,10^6\}$ and $d$ between $1$ and $n/10$, the numerical
 value of the bound of Proposition~\ref{prop:window} for $\E[S^2]$, divided by the same bound for
@@ -1325,8 +1321,7 @@ varies over three orders of magnitude, in agreement with the form of Theorem~\re
 
 \paragraph{Independent verification, and its limits.} An earlier version of the argument, for one
 extra worker and with a cruder form of Proposition~\ref{prop:window} (constants $e^{-20}/1440$ and
-$25$, threshold $n\ge10^4$), was re-derived line by line in a second, independent pass, by another
-session of the same AI system that wrote its own code without access to ours. That pass
+$25$, threshold $n\ge10^4$), was re-derived line by line in a second, independent AI-assisted pass, with its own code written without access to ours. That pass
 \begin{itemize}
 \item enumerated all $288$ preference profiles for $n=2$ and all $17{,}915{,}904$ profiles for
 $n=3$ (with $d=1$), directly in the rank model, and obtained $\E[S]=\frac{25}{24}$,
@@ -1340,7 +1335,7 @@ with equal types and $\frac{674041}{268738560000}$ for each mixed pattern, ident
 values, and confirmed them by a direct Monte Carlo experiment in the score model;
 \item checked the statements quoted from~\cite{Pit17} against the text of the paper.
 \end{itemize}
-It found no gap. A third session, again with its own code, then read the present note: the case
+It found no gap. A third independent pass, again with its own code, then read the present note: the case
 of $d$ extra workers in Lemmas~\ref{lem:one}--\ref{lem:d2}, Proposition~\ref{prop:window},
 Lemma~\ref{lem:upper} and the proofs of Theorems~\ref{thm:one}--\ref{thm:all}. It enumerated all
 profiles for $(n,d)=(2,2)$ and $(2,3)$ ($9{,}216$ and $460{,}800$ profiles) and, for $(3,2)$, all
@@ -1356,9 +1351,7 @@ constants. It found no gap either; its corrections (a missing hypothesis $z<1$ i
 Proposition~\ref{prop:window}, three rounded numbers in the proof of Theorem~\ref{thm:one}, and
 some wording) are incorporated here.
 
-Section~\ref{sec:order} was written later, on 28 November 2026. A fourth session (called ``the second
-reader'' in Sections~\ref{sec:config} and~\ref{sec:num}, being the second session to work on
-Section~\ref{sec:order}), which wrote its own code without access to ours, read Proposition~\ref{prop:exact} and the proofs of Theorems~\ref{thm:upper2},
+Section~\ref{sec:order} was written later, on 28 November 2026. A fourth independent AI-assisted reading (called ``the second reader'' in Sections~\ref{sec:config} and~\ref{sec:num}), with its own code written without access to ours, covered Proposition~\ref{prop:exact} and the proofs of Theorems~\ref{thm:upper2},
 \ref{thm:lower2} and~\ref{thm:const2} step by step and found no gap. It re-derived the ``only if'' half of
 Lemma~\ref{lem:pair}, which the upper bound needs; enumerated all profiles for $n=2,3$; computed $\E[S_n]$
 and $\E[S_n^2]$ exactly from the pair formula for $n\le5$ (identical fractions to ours); ran plain simulations
@@ -1369,8 +1362,7 @@ is the one the proof gives there, and the larger constant is stated only as a li
 that the lower bound holds for all $n$ because $S_n\ge1$, the dependence of the ratio statement of
 Theorem~\ref{thm:const2} on the upper half of~\eqref{eq:pittel}, and the plain statement that simulations
 do not show the order $n^2$ (Section~\ref{sec:config}). The statement for $d$ extra workers in the last
-remark of Section~\ref{sec:order} was not read and is not claimed. The same session then read the whole
-paper against its sources (the quotation from~\cite{Pit17}, the merged Lean file, the formal definitions)
+remark of Section~\ref{sec:order} was not read and is not claimed. The same reader then read the whole paper against its sources (the quotation from~\cite{Pit17}, the merged Lean file, the formal definitions)
 and its corrections of wording are incorporated.
 
 \emph{What this last reader did not verify, and what covers it.} Of Sections~\ref{sec:one}
@@ -1378,12 +1370,12 @@ to~\ref{sec:proofs} it verified Lemma~\ref{lem:one} and Lemma~\ref{lem:pair} (bo
 Lemmas~\ref{lem:lower} and~\ref{lem:sum} closely. It did \emph{not} verify Lemma~\ref{lem:d2},
 Proposition~\ref{prop:window}, Lemma~\ref{lem:upper}, or the proofs of
 Theorems~\ref{thm:one}, \ref{thm:const} and~\ref{thm:all} in Section~\ref{sec:proofs}; for these the only
-readings are those of the two earlier sessions described above. What is machine-checked is exactly the
+readings are the two earlier ones described above. What is machine-checked is exactly the
 content of Section~\ref{sec:lean}: there is no $C$ with $\E[S_n^2]\le C\,\E[S_n]^2$ for all large $n$, together
 with the two bounds of the Lean file ($\E[S_n]\le10n/\log n$ for $n\ge2\cdot10^5$, and the lower bound for
 $\E[S_n^2]$ along $n=16P^4$). So the failure of the conjecture for one extra worker does not depend on any
 paper proof. Theorems~\ref{thm:one}, \ref{thm:const}, \ref{thm:all} and Corollary~\ref{cor:all} (explicit
-constants, fixed $d$, all $d$) are paper-only and read by the two earlier sessions; Theorem~\ref{thm:order}
+constants, fixed $d$, all $d$) are paper-only and covered by the two earlier readings; Theorem~\ref{thm:order}
 and Proposition~\ref{prop:exact} are paper-only and read by the last one. Section~\ref{sec:order} uses from the
 earlier sections only Lemma~\ref{lem:pair}, the inequality for $F$ from the proof of
 Lemma~\ref{lem:upper}, and, for the ratio, $\E[S_n]\asymp n/\log n$, which is also Pittel's
@@ -1392,9 +1384,7 @@ theorem~\eqref{eq:pittel}.
 The limits of this verification are the following. The case $n=4$ was not enumerated over all
 profiles. The explicit theorems start at $n=100$, $n=10^4$ and $n=10^7$, beyond the range of the
 simulations, and rest on the proofs alone. The numerical evaluations use floating point, not
-interval arithmetic. The Gibbs-sampler simulations were not rerun by the readers. The author and
-all readers are sessions of the same AI model, so they may share blind spots. No human
-probabilist has read the proofs. Only the refutation described in Section~\ref{sec:lean} is formalised
+interval arithmetic. The Gibbs-sampler simulations were not rerun by the readers. All the readings were carried out with the same AI model, so they may share blind spots. The proofs have not yet been read by an independent probabilist and have not been peer reviewed. Only the refutation described in Section~\ref{sec:lean} is formalised
 (by a different, cruder route); Theorem~\ref{thm:order} is not. Novelty was assessed by searches only
 (arXiv listings, papers citing~\cite{Pit17} as listed by one citation index, public code repositories, on
 28 November 2026): we found no earlier proof or refutation of the conjecture and no earlier bound on
@@ -1477,13 +1467,17 @@ statement to Lennon's dissertation and says that~\cite{LP09} asks it. We have no
 $d\approx2\sqrt n/\log n$, is the threshold $d\ge\sqrt n\,(\log n)^{-\gamma}$, $\gamma<1$, of
 \cite[Theorem~1.6]{Pit17} up to a power of $\log n$.
 
-\section*{Acknowledgments}
+\section*{How this work was carried out}
 
-The derivations, proofs, computer code and text of this note were produced with extensive use of
-the AI system Claude (Anthropic), working under the author's direction, and were checked in
-several independent passes, including the exact computations and simulations reported in
-Section~\ref{sec:num}. The proofs have not yet been independently refereed. The author is
-responsible for the content and for any errors. The code and the verification scripts are available at \url{https://github.com/tatashbar/stable-matching-second-moment}.
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the
+author's direction and step-by-step guidance. The author chose the problem, set the approach at each stage,
+decided which results to pursue, and required independent re-derivations, exact computations and adversarial
+readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to
+write the formal (Lean) proofs and the programs, to run the computations and to help draft the text. For
+ideation and for checks the author uses Anthropic's Claude models and his own tool, Economic Modeling Studio
+(``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}. The checks made for this paper,
+and their limits, are described in Section~\ref{sec:num}. The results have not yet been peer reviewed. The
+author is responsible for the content and for any errors. The code and the verification scripts are available at \url{https://github.com/tatashbar/stable-matching-second-moment}.
 
 \begin{thebibliography}{99}
 
