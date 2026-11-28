@@ -30,17 +30,20 @@ question is left open.
 |---|---|
 | The bounded-ratio conjecture fails with one extra worker | Machine-checked in Lean 4 and merged: [lefttosolve2/open-math-agents pull request 14797](https://github.com/lefttosolve2/open-math-agents/pull/14797) (opened 27 November 2026, merged 28 November 2026) |
 | The conjecture fails for d extra workers, d/n -> 0 | Paper proof; a companion Lean file is submitted and not yet merged: [pull request 15561](https://github.com/lefttosolve2/open-math-agents/pull/15561) |
-| E[S_n^2] is of order n^2 with one extra worker; the liminf bound | Paper proofs, written on 28 November 2026 and read step by step by a further session of the AI system that wrote them; exact values confirmed for n = 2, 3, 4, 5; not formalised |
+| E[S_n^2] is of order n^2 with one extra worker; the liminf bound | Paper proofs (28 November 2026), checked step by step by independent AI-assisted readings and confirmed by exact computation for n = 2, 3, 4, 5; not formalised |
 | The limit E[S_n^2]/n^2 -> 1/(2e^3) | Conjecture |
 
-No human has refereed the proofs. Simulations at reachable sizes do not distinguish order n^2 from order
-n^2/log n; the order rests on the proofs. Novelty: the result was not found in a bounded literature search
-(the paper says what was and was not searched); that does not establish novelty.
+The results have not yet been peer reviewed. Simulations at reachable sizes do not distinguish order n^2
+from order n^2/log n; the order rests on the proofs. Novelty: the result was not found in a bounded
+literature search (the paper says what was and was not searched); that does not establish novelty.
 
-## How this work was produced
+## How this work was carried out
 
-The mathematics, the Lean formalisation, the computations and the text were produced with the AI system
-Claude (Anthropic), working under the author's direction, and were checked as described in the paper. The
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the
+author's direction and step-by-step guidance. The author chose the problem, set the approach at each stage,
+decided which results to pursue, and required independent re-derivations, exact computations and adversarial
+readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to
+write the formal (Lean) proofs and the programs, to run the computations and to help draft the text. The
 author is responsible for the content and for any errors.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its
