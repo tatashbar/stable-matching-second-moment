@@ -63,4 +63,5 @@ Executive Board, or IMF management.
 
 ## Licence
 
-No licence has been chosen yet; all rights reserved until one is added.
+The paper and the other contents of this repository are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ . See `LICENSE`.
