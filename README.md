@@ -4,7 +4,7 @@
 
 Tohid Atashbar ([ORCID 0009-0006-9570-9427](https://orcid.org/0009-0006-9570-9427)). Version 1.2, 29 November 2026.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24634627 (all versions). Version 1.1, with the verification
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24634627 (all versions). Version 1.2: https://doi.org/10.5281/zenodo.24643235 . Version 1.1, with the verification
 archive: https://doi.org/10.5281/zenodo.24635587 . Version 1.0, paper only: https://doi.org/10.5281/zenodo.24634628 .
 
 Paper: [`paper/second_moment_stable_matchings.pdf`](paper/second_moment_stable_matchings.pdf)
