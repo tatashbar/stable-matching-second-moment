@@ -2,7 +2,7 @@
 
 **...and with one extra worker the true order is (log n)^2**
 
-Tohid Atashbar ([ORCID 0009-0006-9570-9427](https://orcid.org/0009-0006-9570-9427)). Version 1, 28 November 2026.
+Tohid Atashbar ([ORCID 0009-0006-9570-9427](https://orcid.org/0009-0006-9570-9427)). Version 1.2, 29 November 2026.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24634627 (all versions). Version 1.1, with the verification
 archive: https://doi.org/10.5281/zenodo.24635587 . Version 1.0, paper only: https://doi.org/10.5281/zenodo.24634628 .
@@ -32,7 +32,7 @@ question is left open.
 | Claim | Status |
 |---|---|
 | The bounded-ratio conjecture fails with one extra worker | Machine-checked in Lean 4 and merged: [lefttosolve2/open-math-agents pull request 14797](https://github.com/lefttosolve2/open-math-agents/pull/14797) (opened 27 November 2026, merged 28 November 2026) |
-| The conjecture fails for d extra workers, d/n -> 0, for every such sequence | Paper proof, checked step by step in two independent AI-assisted readings on 27 November 2026; not formalised. Separately, the formal general statement is false already through d = 1: its negation is a theorem of the merged file of pull request 14797, and the file submitted against the general statement itself ([pull request 15561](https://github.com/lefttosolve2/open-math-agents/pull/15561)) had not been merged on 28 November 2026 |
+| The conjecture fails for d extra workers, d/n -> 0, for every such sequence | Paper proof, checked step by step in two independent AI-assisted readings on 27 November 2026; not formalised. Separately, the formal general statement is false already through d = 1: its negation is a theorem of the merged file of pull request 14797, and the file submitted against the general statement itself ([pull request 15561](https://github.com/lefttosolve2/open-math-agents/pull/15561)) was merged on 29 November 2026 |
 | E[S_n^2] is of order n^2 with one extra worker; liminf E[S_n^2]/n^2 >= 1/(2e^3) | Paper proofs (28 November 2026), checked step by step in an independent AI-assisted reading; not formalised |
 | Exact values of E[S_n] and E[S_n^2] for n <= 5 | Computed in exact arithmetic by two independently written programs; they check the pair formula on which the proofs rest, not the order n^2 |
 | The limit E[S_n^2]/n^2 -> 1/(2e^3) | Conjecture |

@@ -29,7 +29,7 @@ and with one extra worker the true order is $(\log n)^2$}
 \author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
 those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
 IMF management.}}
-\date{Version 1, 28 November 2026.}
+\date{Version 1.2, 29 November 2026.}
 
 \begin{document}
 \maketitle
@@ -70,8 +70,8 @@ AI-assisted reading (Section~\ref{sec:num}); it is not formalised and not yet pe
 \emph{every} such sequence (Theorem~\ref{thm:all} and Corollary~\ref{cor:all}): paper proofs, checked by two
 independent AI-assisted readings on 27 November 2026; not formalised and not yet peer reviewed; the order of
 the ratio is not determined for $d\ge2$. The \emph{formal} general statement quantifies over all sequences, so it is already refuted by the
-single sequence $d_n=1$ of (i); the Lean file submitted against that statement had not been merged on
-28 November 2026 (Section~\ref{sec:lean}).
+single sequence $d_n=1$ of (i); the Lean file submitted against that statement was merged on
+29 November 2026 (Section~\ref{sec:lean}).
 \end{itemize}
 
 \subsection{The model, the random variable, and Pittel's conjecture}
@@ -221,9 +221,9 @@ for $n=2$ to $5$ with two independently written programs. Not formalised. Not ye
 (Theorems~\ref{thm:one}, \ref{thm:const}) & \textbf{Paper proof; independently checked.} Checked step by step
 by two independent AI-assisted readings (27 November 2026). Not formalised. Not yet peer reviewed.\\[2pt]
 (ii) The formal general statement (all sequences with $d_n\ge1$, $d_n/n\to0$) is false, through $d_n=1$
-& \textbf{Machine-checked; submission not merged.} Its negation is a theorem of the merged file of (i). The
-file submitted against the general statement itself (pull request 15561, opened 28 November 2026) had not
-been merged on 28 November 2026.\\[2pt]
+& \textbf{Merged, machine-checked.} Its negation is a theorem of the merged file of (i). The
+file submitted against the general statement itself (pull request 15561, opened 28 November 2026) was
+merged on 29 November 2026.\\[2pt]
 Exact values for $n\le5$; tables & \textbf{Computation.} Exact values: certified by exact rational arithmetic
 and re-verified by an independently written program. Tables: simulation or floating point. Not used in any
 proof.\\[2pt]
@@ -1254,7 +1254,7 @@ bound on the mean is proved inside the file; it does not rely on~\cite{Pit17}. T
 \texttt{OMA.not\_second\_moment\_general}, obtained from the sequence $d_n=1$. The submission against the
 general statement itself is a companion file with the same proof, ending in the corresponding
 \texttt{OMA.disproof} (\texttt{proofs/Arxiv.1701.08900.second\_moment.lean}, pull request 15561, opened
-28 November 2026); it had not been merged on 28 November 2026.
+28 November 2026); it was merged on 29 November 2026.
 
 The formal proof follows the first approximation of Section~1.4, by a route adapted to the proof assistant:
 no continuous scores (a counting lemma for rankings gives the cube integrals directly), a sufficient event
