@@ -2,10 +2,12 @@
 
 **...and with one extra worker the true order is (log n)^2**
 
-Tohid Atashbar ([ORCID 0009-0006-9570-9427](https://orcid.org/0009-0006-9570-9427)). Version 1.2, 29 November 2026.
+Tohid Atashbar ([ORCID 0009-0006-9570-9427](https://orcid.org/0009-0006-9570-9427)). Version 1.3, 30 November 2026.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24634627 (all versions). Version 1.2: https://doi.org/10.5281/zenodo.24643235 . Version 1.1, with the verification
 archive: https://doi.org/10.5281/zenodo.24635587 . Version 1.0, paper only: https://doi.org/10.5281/zenodo.24634628 .
+
+Version 1.3 (30 November 2026) changes only the wording of the section "How this work was carried out": The Studio is now named in its first sentence. No statement, proof, number, certificate or program has changed.
 
 Paper: [`paper/second_moment_stable_matchings.pdf`](paper/second_moment_stable_matchings.pdf)
 (LaTeX source in the same folder).
@@ -45,14 +47,11 @@ was and was not searched); that does not establish novelty.
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the
-author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
 decided which results to pursue, set the standards of verification, and required independent
 re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction
 the AI system was used to derive and check proofs, to write the formal (Lean) proofs and the programs, to
-run the computations and to draft the text. For ideation and for checks the author uses Anthropic's Claude
-models and his own tool, Economic Modeling Studio ("The Studio"):
-https://github.com/tatashbar/Economic-Modeling-Studio. The author is responsible for the content and for
+run the computations and to draft the text. The author is responsible for the content and for
 any errors.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its
