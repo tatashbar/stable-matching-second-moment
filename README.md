@@ -4,7 +4,7 @@
 
 Tohid Atashbar ([ORCID 0009-0006-9570-9427](https://orcid.org/0009-0006-9570-9427)). Version 1.3, 30 November 2026.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24634627 (all versions). Version 1.2: https://doi.org/10.5281/zenodo.24643235 . Version 1.1, with the verification
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24634627 (all versions). Version 1.3: https://doi.org/10.5281/zenodo.24671947 . Version 1.2: https://doi.org/10.5281/zenodo.24643235 . Version 1.1, with the verification
 archive: https://doi.org/10.5281/zenodo.24635587 . Version 1.0, paper only: https://doi.org/10.5281/zenodo.24634628 .
 
 Version 1.3 (30 November 2026) changes only the wording of the section "How this work was carried out": The Studio is now named in its first sentence. No statement, proof, number, certificate or program has changed.
