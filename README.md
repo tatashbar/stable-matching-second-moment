@@ -34,22 +34,22 @@ question is left open.
 | Claim | Status |
 |---|---|
 | The bounded-ratio conjecture fails with one extra worker | Machine-checked in Lean 4 and merged: [lefttosolve2/open-math-agents pull request 14797](https://github.com/lefttosolve2/open-math-agents/pull/14797) (opened 27 November 2026, merged 28 November 2026) |
-| The conjecture fails for d extra workers, d/n -> 0, for every such sequence | Paper proof, checked step by step in two independent AI-assisted readings on 27 November 2026; not formalised. Separately, the formal general statement is false already through d = 1: its negation is a theorem of the merged file of pull request 14797, and the file submitted against the general statement itself ([pull request 15561](https://github.com/lefttosolve2/open-math-agents/pull/15561)) was merged on 29 November 2026 |
-| E[S_n^2] is of order n^2 with one extra worker; liminf E[S_n^2]/n^2 >= 1/(2e^3) | Paper proofs (28 November 2026), checked step by step in an independent AI-assisted reading; not formalised |
+| The conjecture fails for d extra workers, d/n -> 0, for every such sequence | Paper proof, checked step by step a second time with AI assistance; not formalised. Separately, the formal general statement is false already through d = 1: its negation is a theorem of the merged file of pull request 14797, and the file submitted against the general statement itself ([pull request 15561](https://github.com/lefttosolve2/open-math-agents/pull/15561)) was merged on 29 November 2026 |
+| E[S_n^2] is of order n^2 with one extra worker; liminf E[S_n^2]/n^2 >= 1/(2e^3) | Paper proofs (28 November 2026), checked step by step a second time with AI assistance; not formalised |
 | Exact values of E[S_n] and E[S_n^2] for n <= 5 | Computed in exact arithmetic by two independently written programs; they check the pair formula on which the proofs rest, not the order n^2 |
 | The limit E[S_n^2]/n^2 -> 1/(2e^3) | Conjecture |
 
 The results have not yet been peer reviewed, and no specialist in random matching has checked the proofs.
-The independent readings were carried out with the same AI system as the first derivation, so they may share
+The second checks were carried out with the same AI system as the first derivation, so they may share
 blind spots. Simulations at reachable sizes do not distinguish order n^2 from order n^2/log n; the order
-rests on the proofs. Novelty: the result was not found in a bounded literature search (the paper says what
-was and was not searched); that does not establish novelty.
+rests on the proofs. Novelty: we did not find an earlier statement of these results; that does not
+establish novelty.
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
-decided which results to pursue, set the standards of verification, and required independent
-re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction
+The work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
+decided which results to pursue and set the standards of verification: a claim was kept only after it had
+been checked a second time and confirmed by exact computation where that was possible. Under that direction
 the AI system was used to derive and check proofs, to write the formal (Lean) proofs and the programs, to
 run the computations and to draft the text. The author is responsible for the content and for
 any errors.

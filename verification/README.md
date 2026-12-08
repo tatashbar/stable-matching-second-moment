@@ -20,7 +20,7 @@ numba 0.68.1 (`requirements.txt`). The exact computations use only Python intege
 | Folder | Content | Written in |
 |---|---|---|
 | `order_n2/` | Sections 6, 7 and 9 of the paper (the order n^2): exact values by class, identity tests, constants of Theorem 6.3, the heuristic sums, the simulation of the classes (Table 1). `data/` holds the simulated histograms, `logs/` the original outputs. | first derivation |
-| `independent_check/` | The independently written programs of the third independent reading described in Section 9 of the paper: exact values, enumeration of profiles, plain simulation with classification of all pairs (Table 2), tests of the identities. With their data files (`sim_*.npz`) and logs. | independent reading |
+| `independent_check/` | The independently written programs of the third check described in Section 9 of the paper: exact values, enumeration of profiles, plain simulation with classification of all pairs (Table 2), tests of the identities. With their data files (`sim_*.npz`) and logs. | third check |
 | `first_bounds/` | Sections 3 to 5 and Table 3 (the first lower bounds): exact checks of the pair formula, the constants of Theorem 1.2, the numerically evaluated bound of Proposition 4.1. `samples/` holds the simulated values of S behind Table 3 and behind the table of Section 10. | first derivation |
 | `common/` | The simulator (`sim.py`: random market, all stable matchings by rotations) and the sampler of the market conditioned on a given matching being stable (`planted.py`), used by the two folders above; `exact.py`: an exact count for small n. | first derivation |
 | `lean/` | The two Lean files and `LEAN.md` (pull requests, commit hashes, what the files prove, how to re-check). | first derivation |
@@ -93,7 +93,7 @@ reproduce the files; this was not tested.
 | column 3 of Table 3 (right side of Lemma 3.3 by simulation) | `python first_bounds/planted_W.py n samples thin burn seed count` (general d: `planted_W_d.py`). Not rerun; the values in the paper are from the original runs, whose outputs were not kept as files. |
 
 Not in this archive: the simulations of the balanced market from which Section 10 quotes two values of
-Var(log S) (0.37 at n = 25, 0.21 at n = 400); the searches of the literature; any third-party paper, code or data.
+Var(log S) (0.37 at n = 25, 0.21 at n = 400); any third-party paper, code or data.
 
 ## The Lean files
 
