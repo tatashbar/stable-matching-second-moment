@@ -72,5 +72,4 @@ The paper, the text and the data are licensed under the Creative Commons Attribu
 License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ . The programs in `verification/` are
 licensed under the MIT License. See `LICENSE`.
 
-> [!IMPORTANT]
 > This repository is part of my **experiments** with my AI Studio, using different AI models ([summary of all repositories](https://github.com/tatashbar/tatashbar/blob/main/REPOSITORIES.md)). I choose each problem, suggest how to attack it, and guide the work step by step. I follow the main reasoning, and accept it, reject it, or suggest another way. I do not read every line of the texts or the code. So if you ask me later about a specific line, I will most probably need to go back and read it to refresh my memory. Any errors are mine. The results are not yet peer reviewed.
