@@ -72,4 +72,8 @@ The paper, the text and the data are licensed under the Creative Commons Attribu
 License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ . The programs in `verification/` are
 licensed under the MIT License. See `LICENSE`.
 
+## How to cite
+
+Atashbar, T. (2026). *Pittel's second-moment conjecture for nearly balanced stable matching markets is false. ...and with one extra worker the true order is (log n)^2.* Version 1.3, 30 November 2026. https://doi.org/10.5281/zenodo.24634627 (all versions); https://github.com/tatashbar/stable-matching-second-moment.
+
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
