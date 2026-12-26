@@ -51,7 +51,7 @@ The work in this paper was carried out by the author with the use of the AI syst
 decided which results to pursue and set the standards of verification: a claim was kept only after it had
 been checked a second time and confirmed by exact computation where that was possible. Under that direction
 the AI system was used to derive and check proofs, to write the formal (Lean) proofs and the programs, to
-run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to separate AI-assisted checks of the arguments, with corrections where needed. The author is responsible for the content and for
+run the computations and to draft the text. The author is responsible for the content and for
 any errors.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its
